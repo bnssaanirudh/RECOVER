@@ -1,0 +1,156 @@
+Dependency check passed
+Run 02c9eae19bed87f5 profile paper output /workspace/scratch/98f18adb6719/recover_work/v4nb/reference_qualification/paper/n1_02c9eae19bed87f5
+Replay preflight PASS
+Expected anchors: 486 max branches 5832
+10/486 anchors, elapsed 0.0 min
+20/486 anchors, elapsed 0.0 min
+30/486 anchors, elapsed 0.0 min
+40/486 anchors, elapsed 0.0 min
+50/486 anchors, elapsed 0.0 min
+60/486 anchors, elapsed 0.0 min
+70/486 anchors, elapsed 0.0 min
+80/486 anchors, elapsed 0.0 min
+90/486 anchors, elapsed 0.0 min
+100/486 anchors, elapsed 0.0 min
+110/486 anchors, elapsed 0.0 min
+120/486 anchors, elapsed 0.0 min
+130/486 anchors, elapsed 0.0 min
+140/486 anchors, elapsed 0.0 min
+150/486 anchors, elapsed 0.0 min
+160/486 anchors, elapsed 0.1 min
+170/486 anchors, elapsed 0.1 min
+180/486 anchors, elapsed 0.1 min
+190/486 anchors, elapsed 0.1 min
+200/486 anchors, elapsed 0.1 min
+210/486 anchors, elapsed 0.1 min
+220/486 anchors, elapsed 0.1 min
+230/486 anchors, elapsed 0.1 min
+240/486 anchors, elapsed 0.1 min
+250/486 anchors, elapsed 0.1 min
+260/486 anchors, elapsed 0.1 min
+270/486 anchors, elapsed 0.1 min
+280/486 anchors, elapsed 0.1 min
+290/486 anchors, elapsed 0.1 min
+300/486 anchors, elapsed 0.1 min
+310/486 anchors, elapsed 0.1 min
+320/486 anchors, elapsed 0.1 min
+330/486 anchors, elapsed 0.1 min
+340/486 anchors, elapsed 0.1 min
+350/486 anchors, elapsed 0.1 min
+360/486 anchors, elapsed 0.1 min
+370/486 anchors, elapsed 0.1 min
+380/486 anchors, elapsed 0.1 min
+390/486 anchors, elapsed 0.1 min
+400/486 anchors, elapsed 0.1 min
+410/486 anchors, elapsed 0.1 min
+420/486 anchors, elapsed 0.1 min
+430/486 anchors, elapsed 0.1 min
+440/486 anchors, elapsed 0.1 min
+450/486 anchors, elapsed 0.2 min
+460/486 anchors, elapsed 0.2 min
+470/486 anchors, elapsed 0.2 min
+480/486 anchors, elapsed 0.2 min
+486/486 anchors, elapsed 0.2 min
+      phase  fault  planned  eligible  outside  pre_anchor_invalid  already_in_band
+calibration      1       36        36       36                   0                0
+calibration      2       36        36       12                   0               24
+calibration      4       36        36       13                   0               23
+calibration      5       36        36        1                   0               35
+calibration      6       36        36       36                   0                0
+development      1       18        18       18                   0                0
+development      2       18        18        7                   0               11
+development      4       18        18        6                   0               12
+development      5       18        18        1                   0               17
+development      6       18        18       18                   0                0
+  test_seen      1       24        24       24                   0                0
+  test_seen      2       24        24       10                   0               14
+  test_seen      4       24        24        8                   0               16
+  test_seen      5       24        24        0                   0               24
+  test_seen      6       24        24       24                   0                0
+test_unseen      3       24        24        0                   0               24
+test_unseen      7       24        24       16                   0                8
+test_unseen      8       24        24        9                   0               15
+test_unseen      9       24        24        1                   0               23
+Raw trace replay/label audit PASS 486 shards
+      phase       mode       method  n  seed_clusters     rate       lo       hi  valid_rate
+calibration    cleared     feedback 98             12 0.357143 0.322917 0.386179    1.000000
+calibration    cleared         hold 98             12 0.000000 0.000000 0.000000    0.265306
+calibration    cleared learned_top1 98             12 0.500000 0.484848 0.515152    1.000000
+calibration    cleared    reset_now 98             12 0.326531 0.288660 0.363636    1.000000
+calibration    cleared   train_best 98             12 0.357143 0.322917 0.386179    1.000000
+calibration persistent     feedback 98             12 0.265306 0.250000 0.287129    1.000000
+calibration persistent         hold 98             12 0.000000 0.000000 0.000000    0.397959
+calibration persistent learned_top1 98             12 0.265306 0.250000 0.287129    1.000000
+calibration persistent    reset_now 98             12 0.132653 0.121212 0.151515    1.000000
+calibration persistent   train_best 98             12 0.265306 0.250000 0.287129    1.000000
+  test_seen    cleared     feedback 66              8 0.318182 0.281250 0.353846    1.000000
+  test_seen    cleared         hold 66              8 0.000000 0.000000 0.000000    0.227273
+  test_seen    cleared learned_top1 66              8 0.454545 0.417910 0.484848    1.000000
+  test_seen    cleared    reset_now 66              8 0.303030 0.257576 0.348485    1.000000
+  test_seen    cleared   train_best 66              8 0.318182 0.281250 0.353846    1.000000
+  test_seen persistent     feedback 66              8 0.227273 0.191176 0.250000    1.000000
+  test_seen persistent         hold 66              8 0.000000 0.000000 0.000000    0.287879
+  test_seen persistent learned_top1 66              8 0.227273 0.191176 0.250000    1.000000
+  test_seen persistent    reset_now 66              8 0.121212 0.115942 0.125000    1.000000
+  test_seen persistent   train_best 66              8 0.227273 0.191176 0.250000    1.000000
+test_unseen    cleared     feedback 26              8 0.076923 0.000000 0.190476    1.000000
+test_unseen    cleared         hold 26              8 0.000000 0.000000 0.000000    0.076923
+test_unseen    cleared learned_top1 26              8 0.153846 0.040000 0.269231    1.000000
+test_unseen    cleared    reset_now 26              8 0.307692 0.148148 0.500000    1.000000
+test_unseen    cleared   train_best 26              8 0.076923 0.000000 0.190476    1.000000
+test_unseen persistent     feedback 26              8 0.307692 0.275862 0.363636    1.000000
+test_unseen persistent         hold 26              8 0.000000 0.000000 0.000000    0.192308
+test_unseen persistent learned_top1 26              8 0.307692 0.275862 0.363636    1.000000
+test_unseen persistent    reset_now 26              8 0.038462 0.000000 0.111111    1.000000
+test_unseen persistent   train_best 26              8 0.307692 0.275862 0.363636    1.000000
+      phase       mode  n  seed_clusters    delta       lo       hi
+calibration    cleared 98             12 0.142857 0.120000 0.175258
+calibration persistent 98             12 0.000000 0.000000 0.000000
+  test_seen    cleared 66              8 0.136364 0.117647 0.169231
+  test_seen persistent 66              8 0.000000 0.000000 0.000000
+test_unseen    cleared 26              8 0.076923 0.000000 0.174030
+test_unseen persistent 26              8 0.000000 0.000000 0.000000
+Evidence archive: /workspace/scratch/98f18adb6719/recover_work/v4nb/reference_qualification/paper/RECOVER_MTS_N1_02c9eae19bed87f5_evidence.zip ; retain raw shards at /workspace/scratch/98f18adb6719/recover_work/v4nb/reference_qualification/paper/n1_02c9eae19bed87f5/shards
+Dependency check passed
+Verified input: /workspace/scratch/98f18adb6719/recover_work/v4nb/reference_qualification/paper/RECOVER_MTS_N1_02c9eae19bed87f5_evidence.zip anchors 486 branches 5832
+      phase       mode           method  n  positives  seed_clusters  fault_families    auroc       ap    brier
+calibration    cleared     anchor_score 98         50             12               5 0.715833 0.647018 0.218613
+calibration    cleared condition_lookup 98         50             12               5 1.000000 1.000000 0.018991
+calibration    cleared history_logistic 98         50             12               5 1.000000 1.000000 0.006949
+calibration    cleared       history_rf 98         50             12               5 1.000000 1.000000 0.003458
+calibration    cleared            prior 98         50             12               5 0.500000 0.510204 0.250000
+calibration persistent     anchor_score 98         26             12               5 0.636218 0.457235 0.191112
+calibration persistent condition_lookup 98         26             12               5 1.000000 1.000000 0.019557
+calibration persistent history_logistic 98         26             12               5 1.000000 1.000000 0.007492
+calibration persistent       history_rf 98         26             12               5 1.000000 1.000000 0.008027
+calibration persistent            prior 98         26             12               5 0.500000 0.265306 0.194947
+  test_seen    cleared     anchor_score 66         32              8               4 0.669118 0.550320 0.224155
+  test_seen    cleared condition_lookup 66         32              8               4 1.000000 1.000000 0.018519
+  test_seen    cleared history_logistic 66         32              8               4 1.000000 1.000000 0.026421
+  test_seen    cleared       history_rf 66         32              8               4 1.000000 1.000000 0.016529
+  test_seen    cleared            prior 66         32              8               4 0.500000 0.484848 0.250000
+  test_seen persistent     anchor_score 66         15              8               4 0.564706 0.285180 0.175393
+  test_seen persistent condition_lookup 66         15              8               4 0.990196 0.937500 0.021826
+  test_seen persistent history_logistic 66         15              8               4 1.000000 1.000000 0.026675
+  test_seen persistent       history_rf 66         15              8               4 0.992157 0.969883 0.023223
+  test_seen persistent            prior 66         15              8               4 0.500000 0.227273 0.176691
+test_unseen    cleared     anchor_score 26         19              8               3 0.413534 0.686891 0.240800
+test_unseen    cleared condition_lookup 26         19              8               3 0.500000 0.730769 0.250000
+test_unseen    cleared history_logistic 26         19              8               3 0.488722 0.775544 0.484152
+test_unseen    cleared       history_rf 26         19              8               3 0.714286 0.804840 0.135477
+test_unseen    cleared            prior 26         19              8               3 0.500000 0.730769 0.250000
+test_unseen persistent     anchor_score 26          9              8               3 0.738562 0.554688 0.229380
+test_unseen persistent condition_lookup 26          9              8               3 0.500000 0.346154 0.233754
+test_unseen persistent history_logistic 26          9              8               3 0.882353 0.662249 0.112647
+test_unseen persistent       history_rf 26          9              8               3 0.882353 0.662249 0.188244
+test_unseen persistent            prior 26          9              8               3 0.500000 0.346154 0.233754
+      phase       mode  seed_groups  nonempty_groups  all_group_coverage  nonempty_group_coverage  n  row_coverage  singleton_rate  asserted_witnesses  false_witnesses  false_assertion_seed_upper_95                                                   interpretation
+  test_seen    cleared            8                8               0.625                    0.625 66      0.954545        0.984848                  34                2                       0.599689 conditional on exchangeable seed clusters, same fixed fault grid
+  test_seen persistent            8                8               0.750                    0.750 66      0.954545        1.000000                  18                3                       0.599689 conditional on exchangeable seed clusters, same fixed fault grid
+test_unseen    cleared            8                8               0.000                    0.000 26      0.423077        0.884615                  15                4                       0.710759            descriptive under fault shift; no conformal guarantee
+test_unseen persistent            8                8               0.500                    0.500 26      0.807692        0.884615                  11                2                       0.599689            descriptive under fault shift; no conformal guarantee
+label
+deterministic_witness    13
+model_obstructed         12
+All exact rational witnesses and certificates replayed. No TEP certificate claimed.
+Evidence archive: /workspace/scratch/98f18adb6719/recover_work/v4nb/reference_qualification/paper/RECOVER_MTS_N2_995272db370790b8_evidence.zip

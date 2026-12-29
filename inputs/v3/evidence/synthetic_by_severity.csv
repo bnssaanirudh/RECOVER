@@ -1,0 +1,13 @@
+method,severity,sum,size
+cem,0.5,14,80
+cem,1.0,0,80
+cem,1.5,0,80
+linear_ridge,0.5,25,80
+linear_ridge,1.0,0,80
+linear_ridge,1.5,0,80
+nominal,0.5,0,80
+nominal,1.0,0,80
+nominal,1.5,0,80
+random,0.5,0,80
+random,1.0,0,80
+random,1.5,0,80

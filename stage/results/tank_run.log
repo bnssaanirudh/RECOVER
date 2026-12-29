@@ -1,0 +1,8 @@
+clean branches 15552 elapsed 5.91
+solver checks 0 / 72
+solver checks 12 / 72
+solver checks 24 / 72
+solver checks 36 / 72
+solver checks 48 / 72
+solver checks 60 / 72
+complete 15552 branches 144 adaptive solver comparisons

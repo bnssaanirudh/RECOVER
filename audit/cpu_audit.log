@@ -1,0 +1,75 @@
+archive RECOVER_MTS_N1_02c9eae19bed87f5_evidence.zip 966180 bytes
+archive RECOVER_MTS_N2_995272db370790b8_evidence.zip 94234 bytes
+archive RECOVER_MTS_V3_TEP_Research_and_Evidence.zip 678427 bytes
+archive RECOVER_MTS_CPU_Final_Robustness_Evidence.zip 27117596 bytes
+archive RECOVER_MTS_CPU_Consolidated_Audit.zip 153698 bytes
+archive RECOVER_MTS_GPU1_1d2daa4e7d8b3028_evidence.zip 4028584 bytes
+archive RECOVER_MTS_GPU2_ec3ad049f7af31b2_evidence.zip 4899853 bytes
+archive RECOVER_MTS_GPU3_4f5d150bf4682bd2_evidence.zip 45726669 bytes
+archive RECOVER_MTS_GPU4_3b178fc6eecd1948_evidence.zip 129221875 bytes
+N1 manifest 15
+N2 manifest 14
+TEP V4 branch grid 486 anchors / 5832 branches
+TEP V4 label conjunction 5832
+TEP V4 eligible outside counts {'calibration': 98, 'development': 50, 'test_seen': 66, 'test_unseen': 26}
+TEP nominal coverage 393/400
+TEP policies ['feedback' 'reset_now' 'reset_025' 'reset_050' 'reset_twice' 'hold'] mode ['cleared' 'persistent']
+TEP budget summary 24
+      phase       mode  k  n  learned_rate  fixed_rate
+calibration    cleared  1 98      0.500000    0.357143
+calibration    cleared  2 98      0.510204    0.510204
+calibration    cleared  3 98      0.510204    0.510204
+calibration    cleared  5 98      0.510204    0.510204
+calibration persistent  1 98      0.265306    0.265306
+calibration persistent  2 98      0.265306    0.265306
+calibration persistent  3 98      0.265306    0.265306
+calibration persistent  5 98      0.265306    0.265306
+  test_seen    cleared  1 66      0.454545    0.318182
+  test_seen    cleared  2 66      0.454545    0.484848
+  test_seen    cleared  3 66      0.484848    0.484848
+  test_seen    cleared  5 66      0.484848    0.484848
+  test_seen persistent  1 66      0.227273    0.227273
+  test_seen persistent  2 66      0.227273    0.227273
+  test_seen persistent  3 66      0.227273    0.227273
+  test_seen persistent  5 66      0.227273    0.227273
+test_unseen    cleared  1 26      0.153846    0.076923
+test_unseen    cleared  2 26      0.269231    0.153846
+test_unseen    cleared  3 26      0.500000    0.423077
+test_unseen    cleared  5 26      0.730769    0.730769
+test_unseen persistent  1 26      0.307692    0.307692
+test_unseen persistent  2 26      0.346154    0.346154
+test_unseen persistent  3 26      0.346154    0.346154
+test_unseen persistent  5 26      0.346154    0.346154
+TEP mining metrics 30
+TEP prediction set flags 184
+TEP replay raw shard count 24
+TEP raw replay branch labels 288
+Tank raw branch alignment (15552, 97, 4)
+Tank base labels 15552
+Tank stored valid trajectories 14259
+Tank sensitivity grid 2592
+Tank development greedy mode 0 ['P_slow', 'hold', 'PI_slow', 'PI_mid', 'PI_fast', 'PI_aggressive', 'decoupled_PI', 'LQI_light', 'LQI_fast']
+Tank development greedy mode 1 ['LQI_light', 'hold', 'P_slow', 'PI_slow', 'PI_mid', 'PI_fast', 'PI_aggressive', 'decoupled_PI', 'LQI_fast']
+Tank refitted logistic selector max probability difference 1.11e-16
+Tank clean matched-budget rates 80
+     split  persistent  budget             method   n     rate
+test_shift           0       2         dev_greedy 144 0.777778
+test_shift           0       2           logistic 144 0.166667
+test_shift           0       2    random_expected 144 0.611690
+test_shift           0       2 finite_pool_oracle 144 0.868056
+test_shift           1       2         dev_greedy 144 0.826389
+test_shift           1       2           logistic 144 0.791667
+test_shift           1       2    random_expected 144 0.380015
+test_shift           1       2 finite_pool_oracle 144 0.888889
+closedloop splits ['test_interpolation' 'test_shift']
+Tank closed loop robustness summaries 41472 raw branches / 288 groups
+Tank adaptive solver agreement 144 comparisons; max 0.000436782836914
+Exact rational fixture labels 216
+Continuous search budget summaries 27648 query rows
+Notebook syntax RECOVER_MTS_V4_GPU_02_Budgeted_Neural_Recovery_Search.ipynb 5
+Notebook syntax RECOVER_MTS_V4_GPU_04_Final_Multiseed_Replication.ipynb 5
+Notebook syntax RECOVER_MTS_V4_GPU_03_Independent_Diverse_Recovery_Stress_Test.ipynb 5
+Notebook syntax RECOVER_MTS_V4_GPU_01_Deep_Temporal_Mining.ipynb 5
+Notebook syntax RECOVER_MTS_V4_02_Fault_Disjoint_Mining_and_Certification.ipynb 6
+Notebook syntax RECOVER_MTS_V4_01_Recovery_Portfolio_Optimization.ipynb 5
+ALL CHECKS COMPLETE 38

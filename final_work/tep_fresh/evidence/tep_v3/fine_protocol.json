@@ -1,0 +1,59 @@
+{
+  "version": "0.1.1",
+  "dt": 0.0005,
+  "block": 0.05,
+  "warm": 0.5,
+  "horizon": 1.0,
+  "deadline": 0.75,
+  "calibration_seeds": [
+    11001,
+    11002,
+    11003,
+    11004,
+    11005,
+    11006
+  ],
+  "test_seeds": [
+    22001,
+    22002
+  ],
+  "fault_ids": [
+    1,
+    5
+  ],
+  "nominal_blocks": 300,
+  "center": [
+    2705.878563745273,
+    120.39994561371131,
+    74.51322627631592,
+    47.99995008800654,
+    50.012422299416635,
+    80.98360394083727
+  ],
+  "scale": [
+    0.9117038736848714,
+    0.003118058705782519,
+    0.09719197008148732,
+    1.4239769013192527,
+    0.6961744935489923,
+    0.42765563695469877
+  ],
+  "threshold": 4.80226247893075,
+  "signals": [
+    "reactor_pressure",
+    "reactor_temperature",
+    "reactor_level",
+    "separator_level",
+    "stripper_level",
+    "separator_temperature"
+  ],
+  "policies": [
+    "feedback",
+    "restart",
+    "hold"
+  ],
+  "fault_durations": [
+    0.25,
+    1.5
+  ]
+}

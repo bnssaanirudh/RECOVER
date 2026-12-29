@@ -1,0 +1,7 @@
+persistent,policy,rollouts,outside,witness,valid,target,shutdown
+False,feedback,8,4,0,8,4,0
+False,hold,8,4,0,3,0,5
+False,restart,8,4,0,8,3,0
+True,feedback,8,4,0,8,4,0
+True,hold,8,4,0,1,0,7
+True,restart,8,4,0,8,4,0

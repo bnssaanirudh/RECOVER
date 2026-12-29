@@ -1,0 +1,11 @@
+{
+  "package": "0.1.1",
+  "measurement_count": 41,
+  "action_count": 12,
+  "disturbance_count": 28,
+  "nominal_replay_max_abs": 0.0,
+  "intervention_branch_max_abs": 5.198561152204093,
+  "disturbance_branch_max_abs": 0.13093984368076406,
+  "finite": true,
+  "pass": true
+}

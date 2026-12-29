@@ -1,0 +1,12 @@
+Name: tep-studio
+Version: 0.1.1
+Name: scikit-learn
+Version: 1.8.0
+Name: numpy
+Version: 2.3.5
+Name: pandas
+Version: 2.2.3
+Name: scipy
+Version: 1.17.0
+Name: matplotlib
+Version: 3.10.8

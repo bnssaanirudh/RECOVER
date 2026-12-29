@@ -1,0 +1,5 @@
+split,persistent,budget,contrast,groups,difference,lo,hi
+test_interpolation,0,2,logistic minus dev_greedy,8,0.0,0.0,0.0
+test_interpolation,1,2,logistic minus dev_greedy,8,0.0208333333333333,0.0,0.0486111111111111
+test_shift,0,2,logistic minus dev_greedy,8,-0.6111111111111112,-0.7571180555555556,-0.4027777777777778
+test_shift,1,2,logistic minus dev_greedy,8,-0.0347222222222222,-0.0833333333333333,0.0069444444444444

@@ -1,0 +1,27 @@
+{
+  "checks": "PASS",
+  "completed_utc": "2026-12-29T05:42:08Z",
+  "device": "cuda",
+  "eligible": {
+    "calibration": 16307,
+    "seen": 23720,
+    "train": 47505,
+    "unseen": 63177,
+    "validation": 16359
+  },
+  "gpu": "Tesla T4",
+  "limitations": [
+    "synthetic simulator only",
+    "family-cluster bootstrap descriptive",
+    "secondary comparisons unadjusted",
+    "three training seeds; interval conditional on those seeds"
+  ],
+  "planned": 188416,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "profile": "paper",
+  "protocol_sha": "3b178fc6eecd194871b71a97a083f319c6261dcb8017f59fc9185940b2bfcd05",
+  "python": "3.13.18",
+  "rows": 6605056,
+  "run_id": "3b178fc6eecd1948",
+  "torch": "2.14.1+cu130"
+}

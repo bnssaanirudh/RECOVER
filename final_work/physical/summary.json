@@ -1,0 +1,36 @@
+[
+  {
+    "point": "P_minus",
+    "gamma_sum": 1.2999999999999998,
+    "equilibrium_level_max_abs_error_cm": 0.16605886774322043,
+    "published_time_constant_max_abs_error_s": 0.8900153786348142,
+    "published_dc_gain_max_abs_error_V_per_V": 0.03709292479422999,
+    "reference_rhs_comparisons": 1000,
+    "max_rhs_disagreement_cm_per_s": 1.6653345369377348e-16,
+    "max_volume_balance_residual_cm3_per_s": 6.217248937900877e-15,
+    "trajectory_comparisons": 10,
+    "max_trajectory_disagreement_cm": 8.881784197001252e-15,
+    "nominal_published_level_derivative_max_cm_per_s": 0.007119139975443619
+  },
+  {
+    "point": "P_plus",
+    "gamma_sum": 0.77,
+    "equilibrium_level_max_abs_error_cm": 0.16681292536024372,
+    "published_time_constant_max_abs_error_s": 0.3960218755506588,
+    "published_dc_gain_max_abs_error_V_per_V": 0.05594687426344702,
+    "reference_rhs_comparisons": 1000,
+    "max_rhs_disagreement_cm_per_s": 1.1102230246251565e-16,
+    "max_volume_balance_residual_cm3_per_s": 6.217248937900877e-15,
+    "trajectory_comparisons": 10,
+    "max_trajectory_disagreement_cm": 8.881784197001252e-15,
+    "nominal_published_level_derivative_max_cm_per_s": 0.0017941679931525734
+  },
+  {
+    "point": "tank3",
+    "analytic_drain_max_abs_error_cm": 3.9692693576398597e-11
+  },
+  {
+    "point": "tank4",
+    "analytic_drain_max_abs_error_cm": 4.108091644638989e-11
+  }
+]

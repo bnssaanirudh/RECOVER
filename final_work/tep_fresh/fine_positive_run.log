@@ -1,0 +1,8 @@
+fine_positive anchors 12 eligible 12 outside 8 nominal blocks 100 100 seconds 64.32
+ persistent   policy  rollouts  outside  witness  valid  target  shutdown
+      False feedback        12        8        6     12      10         0
+      False     hold        12        8        0      1       0        11
+      False  restart        12        8        6     12      10         0
+       True feedback        12        8        4     12       6         0
+       True     hold        12        8        0      3       0         9
+       True  restart        12        8        2     12       4         0

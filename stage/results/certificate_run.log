@@ -1,0 +1,6 @@
+                   size  sum
+case                        
+boundary_feasible    54    0
+infeasible           54   54
+interior_feasible    54    0
+near_infeasible      54   54

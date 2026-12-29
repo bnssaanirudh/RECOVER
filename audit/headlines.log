@@ -1,0 +1,58 @@
+Index(['method', 'split', 'mode', 'n', 'positive', 'auroc', 'ap', 'brier'], dtype='object')
+GPU1 auroc 20 values
+GPU1 ap 20 values
+GPU1 brier 20 values
+GPU1 coverage seen/0 0.9027647295665011
+GPU1 coverage unseen/0 0.7573917634635692
+GPU1 coverage seen/1 0.8974634277278217
+GPU1 coverage unseen/1 0.762473600844773
+GPU2 columns Index(['split', 'method', 'mode', 'k', 'n', 'witnesses', 'yield_rate',
+       'conditional_yield', 'oracle_rate', 'mean_queries', 'invalid_attempts'],
+      dtype='object')
+GPU2 raw count rows 96
+GPU2 n 96 values
+GPU2 witnesses 96 values
+GPU2 yield_rate 96 values
+GPU2 oracle_rate 96 values
+GPU2 mean_queries 96 values
+GPU3 columns Index(['split', 'method', 'mode', 'k', 'n', 'witnesses', 'oracle_count',
+       'mean_queries', 'invalid_attempts', 'yield_rate', 'oracle_rate',
+       'conditional_yield', 'invalid_per_episode'],
+      dtype='object')
+GPU3 raw count rows 234
+GPU3 n 234 values
+GPU3 witnesses 234 values
+GPU3 yield_rate 234 values
+GPU3 oracle_count 234 values
+GPU3 oracle_rate 234 values
+GPU3 mean_queries 234 values
+GPU4 columns Index(['split', 'method', 'mode', 'k', 'n', 'witnesses', 'oracle_count',
+       'mean_queries', 'invalid_attempts', 'yield_rate', 'oracle_rate',
+       'conditional_yield', 'invalid_per_episode'],
+      dtype='object')
+GPU4 raw count rows 384
+GPU4 n 384 values
+GPU4 witnesses 384 values
+GPU4 yield_rate 384 values
+GPU4 oracle_count 384 values
+GPU4 oracle_rate 384 values
+GPU4 mean_queries 384 values
+GPU4 seed-mean primary contrast and 95% family interval [np.float64(-0.003741992769708885), np.float64(-0.009675562041942453), np.float64(0.00022155833777359927)]
+GPU4 headline {'experiment': 4, 'method': 'seed mean', 'delta': -0.0037419927697088, 'lo': -0.0096755620419424, 'hi': 0.0002215583377735, 'n': 31534, 'families': 20}
+TEP fixed ranks {'cleared': ['feedback', 'reset_025', 'reset_now', 'reset_050', 'reset_twice'], 'persistent': ['feedback', 'reset_now', 'reset_025', 'reset_050', 'reset_twice']}
+TEP top-k label recount 1520
+TEP coverage methods ['history_logistic'] Index(['mode', 'phase', 'seed', 'n', 'all_covered', 'any_false_witness',
+       'asserted'],
+      dtype='object')
+                        sum  size
+phase       mode                 
+test_seen   cleared       5     8
+            persistent    6     8
+test_unseen cleared       0     8
+            persistent    4     8
+MPC split               persistent
+test_interpolation  False         1.000000
+                    True          0.854167
+test_shift          False         0.854167
+                    True          0.763889
+Name: witness, dtype: float64

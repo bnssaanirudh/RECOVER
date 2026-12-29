@@ -1,0 +1,9 @@
+RECOVER-MTS starter validation
+================================
+- Python source compileall: PASS
+- Unit tests: 1 PASS
+- Notebook JSON validation: PASS
+- Synthetic backend/model data-path test: covered by unit test
+- CVXPY solver execution in this ChatGPT runtime: NOT RUN because cvxpy is not preinstalled and this runtime has no network package access.
+- Colab bootstrap explicitly installs requirements-colab.txt and verifies installed CVXPY solvers before planner/certificate notebooks run.
+- Real Tennessee Eastman backend: intentionally NOT fabricated; implement via PROMPTS.md Prompt 3 against a verified simulator before publication experiments.

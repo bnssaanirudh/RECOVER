@@ -1,0 +1,5 @@
+point,gamma_sum,equilibrium_level_max_abs_error_cm,published_time_constant_max_abs_error_s,published_dc_gain_max_abs_error_V_per_V,reference_rhs_comparisons,max_rhs_disagreement_cm_per_s,max_volume_balance_residual_cm3_per_s,trajectory_comparisons,max_trajectory_disagreement_cm,nominal_published_level_derivative_max_cm_per_s,analytic_drain_max_abs_error_cm
+P_minus,1.2999999999999998,0.16605886774322043,0.8900153786348142,0.03709292479422999,1000.0,1.6653345369377348e-16,6.217248937900877e-15,10.0,8.881784197001252e-15,0.007119139975443619,
+P_plus,0.77,0.16681292536024372,0.3960218755506588,0.05594687426344702,1000.0,1.1102230246251565e-16,6.217248937900877e-15,10.0,8.881784197001252e-15,0.0017941679931525734,
+tank3,,,,,,,,,,,3.9692693576398597e-11
+tank4,,,,,,,,,,,4.108091644638989e-11

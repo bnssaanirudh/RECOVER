@@ -1,0 +1,15 @@
+Python 3.12.16
+Name: numpy
+Version: 2.3.5
+Name: scipy
+Version: 1.17.0
+Name: pandas
+Version: 2.2.3
+Name: pytest
+Version: 9.2.0
+Name: tep-studio
+Version: 0.1.1
+Name: cvxpy
+Version: 1.10.0
+Name: highspy
+Version: 1.16.1

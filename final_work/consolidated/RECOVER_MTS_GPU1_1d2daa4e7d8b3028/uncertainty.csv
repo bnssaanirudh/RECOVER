@@ -1,0 +1,5 @@
+mode,split,q,n,coverage,singleton_rate,assertions,false_assertions,claim
+0,seen,0.4348268210887909,14902,0.9027647295665011,0.9700711313917595,12904,655,same-family mixture exchangeability conditional on simulator
+0,unseen,0.4348268210887909,15152,0.7573917634635692,0.9421858500527983,10437,1004,descriptive shift; no guarantee
+1,seen,0.47761258482933044,14902,0.8974634277278217,0.9873842437256745,4240,815,same-family mixture exchangeability conditional on simulator
+1,unseen,0.47761258482933044,15152,0.762473600844773,0.9949841605068638,796,315,descriptive shift; no guarantee

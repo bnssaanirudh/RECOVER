@@ -1,0 +1,51 @@
+{
+  "main": {
+    "anchors": 120,
+    "branches": 720,
+    "outside": 58,
+    "nominal_blocks_inside": 399,
+    "nominal_blocks": 400,
+    "any_witness": {
+      "False": 23,
+      "True": 13
+    }
+  },
+  "fine": {
+    "anchors": 8,
+    "branches": 48,
+    "outside": 4,
+    "nominal_blocks_inside": 100,
+    "nominal_blocks": 100,
+    "any_witness": {
+      "False": 0,
+      "True": 0
+    },
+    "paired_coarse_vs_fine": {
+      "branches": 48,
+      "anchor_status_disagreements": 0,
+      "witness_disagreements": 0,
+      "path_disagreements": 3,
+      "coarse_witnesses": 0,
+      "fine_witnesses": 0
+    }
+  },
+  "fine_positive": {
+    "anchors": 12,
+    "branches": 72,
+    "outside": 8,
+    "nominal_blocks_inside": 100,
+    "nominal_blocks": 100,
+    "any_witness": {
+      "False": 6,
+      "True": 4
+    },
+    "paired_coarse_vs_fine": {
+      "branches": 72,
+      "anchor_status_disagreements": 1,
+      "witness_disagreements": 3,
+      "path_disagreements": 6,
+      "coarse_witnesses": 17,
+      "fine_witnesses": 18
+    }
+  }
+}

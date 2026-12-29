@@ -1,0 +1,17 @@
+fault,duration,persistent,outside_anchors,witnessed,unresolved
+1,0.25,False,8,0,8
+1,0.25,True,8,0,8
+1,0.75,False,8,0,8
+1,0.75,True,8,0,8
+1,1.5,False,8,0,8
+1,1.5,True,8,0,8
+2,0.75,False,7,7,0
+2,0.75,True,7,5,2
+4,0.25,False,8,8,0
+4,0.25,True,8,8,0
+6,0.25,False,8,8,0
+6,0.25,True,8,0,8
+6,0.75,False,3,0,3
+6,0.75,True,3,0,3
+6,1.5,False,8,0,8
+6,1.5,True,8,0,8

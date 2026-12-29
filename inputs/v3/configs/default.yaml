@@ -1,0 +1,52 @@
+project:
+  name: RECOVER_MTS
+  seed: 42
+
+storage:
+  drive_folder: RECOVER_MTS
+  local_folder: runs
+
+backend:
+  name: synthetic
+  horizon: 60
+  dt: 1.0
+
+episodes:
+  n_episodes: 500
+  batch_size: 25
+  fault_ids: [0, 1, 2, 3]
+  severities: [0.5, 1.0, 1.5]
+  onset_min: 8
+  onset_max: 18
+  alarm_delay: 2
+
+oracle:
+  horizon: 30
+  population: 128
+  elite_frac: 0.15
+  iterations: 10
+  control_segments: 6
+  recovery_margin: 0.05
+
+model:
+  ridge_alpha: 0.001
+
+planner:
+  horizon: 30
+  deadline: 20
+  max_iters: 12
+  trust_u: 0.45
+  trust_x: 2.0
+  virtual_penalty: 1000.0
+  recovery_decay: 0.85
+  recovery_margin: 0.05
+
+certificate:
+  horizon: 30
+  deadline: 20
+  state_bound_padding: 3.0
+
+mining:
+  random_state: 42
+  min_clusters: 2
+  max_clusters: 8

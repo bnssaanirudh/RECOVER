@@ -1,0 +1,5 @@
+• Defines simulation-based recovery witnesses under finite query budgets.
+• Separates unresolved policy searches from mathematical infeasibility.
+• Tests learned ranking against fixed, random and classical control baselines.
+• Evaluates transfer failures, calibration and closed-loop measurement stress.
+• Verifies simulator replay, mass balances and numerical integration.

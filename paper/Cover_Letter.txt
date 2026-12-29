@@ -1,0 +1,16 @@
+Dear Editors,
+
+I wish to submit the original research article “Beyond Fault Detection: Simulation-Based Recovery Assessment of Multivariate Dynamical Systems under Distribution Shift” for consideration in Simulation Modelling Practice and Theory.
+
+The study develops an auditable simulation evaluation protocol for comparing finite-budget discovery of recovery witnesses following abnormal system behavior. It distinguishes sampled trajectory validity, target dwell and unresolved candidate searches. Experiments comprise modified Tennessee Eastman, parameterized quadruple-tank dynamics, and controlled synthetic dynamical systems, with model-informed and fixed-portfolio comparators, fault- and family-disjoint tests, numerical verification and uncertainty diagnostics.
+
+The paper reports both conditional gains and substantial transfer failures of learned policy ranking. I believe the emphasis on comparative simulation methodology, numerical verification, operating-envelope sensitivity and reproducible evidence is relevant to the journal's readership. The study does not claim physical plant validation or a general nonlinear infeasibility certificate.
+
+The manuscript is original and has not been published or submitted elsewhere. I am the sole and corresponding author. I declare no competing interests and no research funding. The manuscript discloses the use of generative AI in preparation; I will independently review and approve the final submitted version and accept responsibility for its content.
+
+Sincerely,
+
+Badampudi Agasthya Anirudh
+School of Computer Science and Engineering
+Vellore Institute of Technology, Vellore, India
+badampudi.agasthya2023@vitstudent.ac.in

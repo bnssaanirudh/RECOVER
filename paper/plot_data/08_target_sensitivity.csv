@@ -1,0 +1,13 @@
+split,persistent,policy,tolerance,dwell,horizon,eligible,witness,rate
+test_shift,True,LQI_light,0.5,30,120,144,35,0.2430555555555555
+test_shift,True,LQI_light,0.5,30,240,144,94,0.6527777777777778
+test_shift,True,LQI_light,0.5,30,480,144,136,0.9444444444444444
+test_shift,True,LQI_light,0.7,30,120,144,54,0.375
+test_shift,True,LQI_light,0.7,30,240,144,119,0.8263888888888888
+test_shift,True,LQI_light,0.7,30,480,144,140,0.9722222222222222
+test_shift,True,LQI_light,1.0,30,120,143,72,0.5034965034965035
+test_shift,True,LQI_light,1.0,30,240,143,137,0.958041958041958
+test_shift,True,LQI_light,1.0,30,480,143,141,0.986013986013986
+test_shift,True,LQI_light,1.5,30,120,130,90,0.6923076923076923
+test_shift,True,LQI_light,1.5,30,240,130,129,0.9923076923076924
+test_shift,True,LQI_light,1.5,30,480,130,130,1.0

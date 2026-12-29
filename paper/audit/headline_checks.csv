@@ -1,0 +1,30 @@
+check,value,status
+GPU1 auroc,20 values,PASS
+GPU1 ap,20 values,PASS
+GPU1 brier,20 values,PASS
+GPU1 coverage seen/0,0.9027647295665011,PASS
+GPU1 coverage unseen/0,0.7573917634635692,PASS
+GPU1 coverage seen/1,0.8974634277278217,PASS
+GPU1 coverage unseen/1,0.762473600844773,PASS
+GPU2 raw count rows,96,PASS
+GPU2 n,96 values,PASS
+GPU2 witnesses,96 values,PASS
+GPU2 yield_rate,96 values,PASS
+GPU2 oracle_rate,96 values,PASS
+GPU2 mean_queries,96 values,PASS
+GPU3 raw count rows,234,PASS
+GPU3 n,234 values,PASS
+GPU3 witnesses,234 values,PASS
+GPU3 yield_rate,234 values,PASS
+GPU3 oracle_count,234 values,PASS
+GPU3 oracle_rate,234 values,PASS
+GPU3 mean_queries,234 values,PASS
+GPU4 raw count rows,384,PASS
+GPU4 n,384 values,PASS
+GPU4 witnesses,384 values,PASS
+GPU4 yield_rate,384 values,PASS
+GPU4 oracle_count,384 values,PASS
+GPU4 oracle_rate,384 values,PASS
+GPU4 mean_queries,384 values,PASS
+GPU4 seed-mean primary contrast and 95% family interval,"[np.float64(-0.003741992769708885), np.float64(-0.009675562041942453), np.float64(0.00022155833777359927)]",PASS
+TEP top-k label recount,1520,PASS

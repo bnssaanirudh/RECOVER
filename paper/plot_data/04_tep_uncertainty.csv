@@ -1,0 +1,5 @@
+phase,mode,seed_groups,nonempty_groups,all_group_coverage,nonempty_group_coverage,n,row_coverage,singleton_rate,asserted_witnesses,false_witnesses,false_assertion_seed_upper_95,interpretation
+test_seen,cleared,8,8,0.625,0.625,66,0.9545454545454546,0.9848484848484848,34,2,0.5996893891908329,"conditional on exchangeable seed clusters, same fixed fault grid"
+test_seen,persistent,8,8,0.75,0.75,66,0.9545454545454546,1.0,18,3,0.5996893891908329,"conditional on exchangeable seed clusters, same fixed fault grid"
+test_unseen,cleared,8,8,0.0,0.0,26,0.4230769230769231,0.8846153846153846,15,4,0.7107591834981906,descriptive under fault shift; no conformal guarantee
+test_unseen,persistent,8,8,0.5,0.5,26,0.8076923076923077,0.8846153846153846,11,2,0.5996893891908329,descriptive under fault shift; no conformal guarantee

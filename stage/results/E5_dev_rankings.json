@@ -1,0 +1,24 @@
+{
+  "0": [
+    "P_slow",
+    "hold",
+    "PI_slow",
+    "PI_mid",
+    "PI_fast",
+    "PI_aggressive",
+    "decoupled_PI",
+    "LQI_light",
+    "LQI_fast"
+  ],
+  "1": [
+    "LQI_light",
+    "hold",
+    "P_slow",
+    "PI_slow",
+    "PI_mid",
+    "PI_fast",
+    "PI_aggressive",
+    "decoupled_PI",
+    "LQI_fast"
+  ]
+}

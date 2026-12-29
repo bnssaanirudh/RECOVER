@@ -1,0 +1,39 @@
+check,result,detail
+archive RECOVER_MTS_N1_02c9eae19bed87f5_evidence.zip,PASS,966180 bytes
+archive RECOVER_MTS_N2_995272db370790b8_evidence.zip,PASS,94234 bytes
+archive RECOVER_MTS_V3_TEP_Research_and_Evidence.zip,PASS,678427 bytes
+archive RECOVER_MTS_CPU_Final_Robustness_Evidence.zip,PASS,27117596 bytes
+archive RECOVER_MTS_CPU_Consolidated_Audit.zip,PASS,153698 bytes
+archive RECOVER_MTS_GPU1_1d2daa4e7d8b3028_evidence.zip,PASS,4028584 bytes
+archive RECOVER_MTS_GPU2_ec3ad049f7af31b2_evidence.zip,PASS,4899853 bytes
+archive RECOVER_MTS_GPU3_4f5d150bf4682bd2_evidence.zip,PASS,45726669 bytes
+archive RECOVER_MTS_GPU4_3b178fc6eecd1948_evidence.zip,PASS,129221875 bytes
+N1 manifest,PASS,15
+N2 manifest,PASS,14
+TEP V4 branch grid,PASS,486 anchors / 5832 branches
+TEP V4 label conjunction,PASS,5832
+TEP V4 eligible outside counts,PASS,"{'calibration': 98, 'development': 50, 'test_seen': 66, 'test_unseen': 26}"
+TEP nominal coverage,PASS,393/400
+TEP budget summary,PASS,24
+TEP mining metrics,PASS,30
+TEP prediction set flags,PASS,184
+TEP replay raw shard count,PASS,24
+TEP raw replay branch labels,PASS,288
+Tank raw branch alignment,PASS,"(15552, 97, 4)"
+Tank base labels,PASS,15552
+Tank stored valid trajectories,PASS,14259
+Tank sensitivity grid,PASS,2592
+Tank development greedy mode 0,PASS,"['P_slow', 'hold', 'PI_slow', 'PI_mid', 'PI_fast', 'PI_aggressive', 'decoupled_PI', 'LQI_light', 'LQI_fast']"
+Tank development greedy mode 1,PASS,"['LQI_light', 'hold', 'P_slow', 'PI_slow', 'PI_mid', 'PI_fast', 'PI_aggressive', 'decoupled_PI', 'LQI_fast']"
+Tank refitted logistic selector,PASS,max probability difference 1.11e-16
+Tank clean matched-budget rates,PASS,80
+Tank closed loop robustness summaries,PASS,41472 raw branches / 288 groups
+Tank adaptive solver agreement,PASS,144 comparisons; max 0.000436782836914
+Exact rational fixture labels,PASS,216
+Continuous search budget summaries,PASS,27648 query rows
+Notebook syntax RECOVER_MTS_V4_GPU_02_Budgeted_Neural_Recovery_Search.ipynb,PASS,5
+Notebook syntax RECOVER_MTS_V4_GPU_04_Final_Multiseed_Replication.ipynb,PASS,5
+Notebook syntax RECOVER_MTS_V4_GPU_03_Independent_Diverse_Recovery_Stress_Test.ipynb,PASS,5
+Notebook syntax RECOVER_MTS_V4_GPU_01_Deep_Temporal_Mining.ipynb,PASS,5
+Notebook syntax RECOVER_MTS_V4_02_Fault_Disjoint_Mining_and_Certification.ipynb,PASS,6
+Notebook syntax RECOVER_MTS_V4_01_Recovery_Portfolio_Optimization.ipynb,PASS,5

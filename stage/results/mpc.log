@@ -1,0 +1,7 @@
+elapsed 3.9848334349999277 branches 576 max residual 0.00027044542840615193 p95 residual 4.308719695905738e-05
+                               size  sum      mean
+split              persistent                     
+test_interpolation False        144  144  1.000000
+                   True         144  123  0.854167
+test_shift         False        144  123  0.854167
+                   True         144  110  0.763889
