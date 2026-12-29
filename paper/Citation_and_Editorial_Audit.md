@@ -4,7 +4,7 @@
 - Target: Simulation Modelling Practice and Theory (Elsevier); no submission made.
 - Revised abstract, introduction, positioning, protocol narrative, synthesis and conclusion, with terminology harmonized across methods/results. Removed redundant related-work table. Archive labels V3, V4 and GPU1–4 remain in the supplement/evidence for provenance: V3 = TEP pilot; V4 = main TEP study and replay; GPU1/2 = S1 mining/ranking; GPU3/4 = S2a/S2b.
 - Figure 1 is a new vector schematic (conceptual, not experimental data). Figures 2–8 and their source CSVs are unchanged. All 8 captions shortened from 426 to 101 words. Criteria and interpretive caveats retained in text, axes, captions or supplement.
-- All four numerical results tables are identical to the previous audited source. No new experiments or performance results were added. Numerical checks and limitations from the prior audit remain relevant. Bibliography expanded from 19 to 31 cited works; all bibliography keys and in-text keys match; all figure/table/equation references resolve.
+- All four numerical results tables are identical to the previous audited source. No new experiments or performance results were added. Numerical checks and limitations from the prior audit remain relevant. Bibliography expanded from 19 to 32 cited works; all bibliography keys and in-text keys match; all figure/table/equation references resolve.
 - Citation audit checks bibliographic identity and the relevant scope of the available publisher/primary abstracts, documentation or methodological text. It is not a claim that every full text was accessed or that independent literature review is complete. Bibliographic links appear in the manuscript.
 - Final author review, public repository deposit and actual persistent identifier still required.
 
@@ -41,9 +41,13 @@
 | Venkatasubramanian et al. (2003) | Model-based fault detection and diagnosis |
 | Xiao et al. (2023) | TEP deep autoencoder/PCA comparison |
 | Zhang & Jiang (2008) | Reconfigurable fault-tolerant control |
+| Wang et al. (2026) | SIMPAT multifidelity simulation audit and limits of simulation-based executability (DOI 10.1016/j.simpat.2026.103342) |
 | Zhou et al. (2024) | Domain generalization in chemical process diagnosis |
 
 Original findings are attributed to the present experimental figures/tables and companion evidence, not to unrelated external articles. Source-code, figure-production, and AI assistance disclosures are retained in the declaration instead of repeated in each caption.
 
 ## Figure 1 refinement
 The schematic now uses a conventional serif line plot and a compact illustrative witness table rather than workflow cards. The numerical results and figures 2–8 are unchanged. The paper lists the public working GitHub repository and discloses the separately held raw archives.
+
+## Final submission formatting
+The final manuscript uses the official Elsevier elsarticle 3p single-column Times-style submission layout, 17 pages, 32 references, eight figures. The previously audited numerical tables and equations were preserved; no new experimental claims were introduced.

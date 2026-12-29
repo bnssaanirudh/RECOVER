@@ -19,4 +19,4 @@ Use Python 3.12 and install dependencies: `python -m pip install -r stage/requir
 
 Compile the paper from `paper/` with standard pdfLaTeX. The manuscript uses Elsevier’s `elsarticle` class (3p, single column, Times-style fonts, numbered references). Figure 1 is schematic, not empirical data, and uses an illustrative witness matrix. Figures 2–8 retain the archived numerical results. Full figure regeneration with `python paper/build_figures.py` requires the raw tank trajectory array; the final vector figures and extracted plot CSVs are included.
 
-The manuscript has not been submitted or accepted. An archival DOI is not yet assigned. No license is asserted here pending the author's choice.
+The manuscript has not been submitted or accepted. An archival DOI is not yet assigned. Original code is MIT-licensed; original research data and outputs are CC BY 4.0. See [licensing scope](LICENSE.md). Third-party materials retain their original terms.

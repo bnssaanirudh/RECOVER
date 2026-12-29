@@ -9,7 +9,7 @@
 **Confirmed:** original work not submitted or published elsewhere; no funding or competing interests; permission to make publishable materials public with third-party software excluded.
 
 ## Files to upload
-- `RECOVER_MTS_Manuscript_Audited.tex` and associated figure files in `figures/` (editable primary source).
+- `RECOVER_MTS_Manuscript_Audited.tex` and associated figure files in `figures/` (editable primary source; official Elsevier elsarticle 3p, single-column Times style).
 - `RECOVER_MTS_Manuscript_Audited.pdf` (review copy).
 - `RECOVER_MTS_Supplement.pdf` (supplementary methods and evidence mapping).
 - `Highlights.txt` (five highlights, each at most 85 characters).
@@ -20,7 +20,9 @@
 
 ## Hard gates before clicking Submit
 - [ ] Author reviews and approves all numbers, source, figure panels, citations and declarations.
-- [ ] Public deposit with chosen license and persistent DOI/URL actually exists.
+- [x] License approved by the author: CC BY 4.0 for original data and MIT for original code.
+- [x] Original GPU1–GPU4 and 24-anchor replay ZIPs independently rechecked against audited hashes and CRCs.
+- [ ] Public archival deposit and persistent DOI/URL actually exist; sign in to Zenodo and publish the verified bundle.
 - [x] Insert the public GitHub working-repository URL; archival DOI and large raw archives remain pending. The full historical V4 raw shard archive remains unavailable; do not delete that disclosure.
 - [ ] After actual author review: update the manuscript and cover letter's generative AI statement to past tense, affirming review and responsibility truthfully.
 - [ ] Confirm submission meets the live guide and portal requirements; choose subscription route rather than optional OA if avoiding the article-processing charge.

@@ -1,19 +1,16 @@
-# RECOVER-MTS reproducibility deposit: assembly instructions
+# RECOVER-MTS reproducibility deposit — version 1.0
 
-The study datasets are simulated; no clinical data, private subjects, or new physical plant measurements were collected. The following **six original/revised archives** together form the recommended public reproducibility deposit. Verify author rights and license and review contents before public release. Do not upload the third-party TEP Studio wheel, vendor packages or local credentials. The experiment evidence referenced in the article is not represented by this editorial bundle alone.
+**Creator:** Badampudi Agasthya Anirudh, School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, India.
 
-1. RECOVER_MTS_Repository_Core_Audited.zip (audited scripts, notebooks, CPU evidence, compact summaries, figure files, audit records)
-2. RECOVER_MTS_TEP_Raw_Replay_24_Anchors.zip (24 retained anchor shards; 288 branches)
-3. RECOVER_MTS_GPU1_1d2daa4e7d8b3028_evidence.zip
-4. RECOVER_MTS_GPU2_ec3ad049f7af31b2_evidence.zip
-5. RECOVER_MTS_GPU3_4f5d150bf4682bd2_evidence.zip
-6. RECOVER_MTS_GPU4_3b178fc6eecd1948_evidence.zip
+**Scope:** Simulated recovery-witness evaluations of modified Tennessee Eastman, parameterized quadruple-tank and controlled synthetic dynamical systems; no physical plant measurements, patient data or personal research subjects.
 
-The original four GPU archive hashes appear in `archive_index.csv`. The exact retained replay ZIP SHA-256 reported at creation was `861bc12811d4a9cbca8c6fdf949f7c3deafbef98340e14f2d2d89017fd6fc65f`. Check that downloaded file before the deposit. Never replace original archives with re-zipped copies when comparing their file hashes.
+## Reproduce the study
 
-Suggested persistent repository: Zenodo. Deposit title: **RECOVER-MTS: Reproducibility Data and Code for Simulation-Based Recovery Assessment under Distribution Shift**. Creator: Badampudi Agasthya Anirudh, Vellore Institute of Technology. Resource type: dataset with accompanying software. Description: computational recovery-witness evaluation across Tennessee Eastman, quadruple-tank and synthetic dynamical benchmarks, including simulation trace subsets, per-episode results, numerical verification, audit scripts and deterministic figure generation. Keywords: process simulation; recoverability; multivariate time series; distribution shift; reproducibility; fault recovery. The author must select and approve the license and confirm third-party rights before publication. The public working repository is https://github.com/bnssaanirudh/RECOVER. No archival DOI has been minted.
+1. Unpack this core archive. The source notebooks are in final_work/; CPU scripts and numerical outputs in stage/; historical outcomes in inputs/; verification scripts and outputs in audit/. The supplementary methods are in paper/.
+2. Install Python 3.12 and stage/requirements.txt in an isolated environment. Install the separately distributed TEP Studio version 0.1.1 only where permitted; the vendor wheel is excluded.
+3. For full available evidence, obtain the separately named original GPU1–GPU4 archives and 24-anchor TEP replay archive from the same deposit. Check hashes against the external DEPOSIT_MANIFEST.csv and run SHA-256 verification before extracting. Preserve original archive bytes. The raw tank trajectory array is in stage/results/tank_clean_trajectories.npz.
+4. Consult paper/RECOVER_MTS_Supplement.pdf and audit/Audit_Report.md for protocol details and provenance. Rebuild plots from paper/build_figures.py using the included source data, and use the archived CSVs for compact cross-checks.
+5. The full historical 486-anchor main-study TEP raw traces are unavailable; the retained historical outcomes and fresh 24-anchor (288 branch) replay are the available evidence. No claim of full historical raw-trace reproduction or physical validation is made.
 
-Record the actual persistent DOI/URL in manuscript Data and code availability before submitting. The existing Library files are personal file storage and **not** a substitute for a public deposition URL. The source deposit does not include the full original historical V4 raw traces, only compact historical outcomes and the 24-anchor replay. No actual physical plant measurements were collected.
-
-
-The working repository retains compact evidence; the four larger GPU ZIPs, 24-anchor raw replay ZIP and tank trajectory NPZ are separately held by the author and are not yet mirrored here.
+## Licenses and citation
+Original code: MIT. Original generated data, trained benchmark weights, outputs, figures and data documentation: CC BY 4.0. See LICENSE.md for scope and exclusions. Third-party software is not redistributed. Cite the study title and the actual archival DOI once issued. GitHub working repository: https://github.com/bnssaanirudh/RECOVER. Publication of the archival record is pending; no DOI is asserted.
