@@ -1,7 +1,7 @@
-\documentclass[final,5p,times,twocolumn,number]{elsarticle}
+\documentclass[final,3p,times,number]{elsarticle}
 \usepackage[OT1]{fontenc}
 \biboptions{sort&compress}
-\usepackage{amsmath,amssymb,booktabs,graphicx,tabularx,array,xcolor,placeins,balance,hyperref}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tabularx,array,xcolor,placeins,hyperref}
 \graphicspath{{./}{figures/}}
 \urlstyle{same}
 \emergencystretch=1em
@@ -13,7 +13,7 @@
 \newcommand{\yield}{\mathsf{Y}}
 \newcommand{\budget}{B}
 \setlength{\parindent}{1.3em}
-\setlength{\parskip}{0.15em}
+\setlength{\parskip}{0pt}
 \renewcommand{\topfraction}{.94}
 \renewcommand{\bottomfraction}{.88}
 \renewcommand{\textfraction}{.05}
@@ -21,9 +21,6 @@
 \setcounter{topnumber}{4}
 \setcounter{bottomnumber}{3}
 \setcounter{totalnumber}{5}
-\setcounter{dbltopnumber}{3}
-\renewcommand{\dbltopfraction}{.94}
-\renewcommand{\dblfloatpagefraction}{.65}
 \journal{Simulation Modelling Practice and Theory}
 \begin{document}
 \begin{frontmatter}
@@ -37,7 +34,7 @@
             state={Tamil Nadu},
             country={India}}
 \begin{abstract}
-Identifying abnormal behavior does not establish whether a dynamical system can return to its operating target through an admissible intervention. RECOVER-MTS formulates this distinction as the discovery of sampled recovery witnesses under a finite simulation budget. The framework compares history-based policy ranking with fixed portfolios, randomized search and model-informed control, conditional on fault continuation and the tested policy library. Evaluation spans the modified Tennessee Eastman process, parameterized quadruple-tank dynamics and two synthetic multivariate benchmarks, with held-out faults or system families. In Tennessee Eastman, learned ranking finds 30/66 witnesses at one query under familiar cleared faults, compared with 21/66 for the fixed order; the advantage does not extend to persistent faults. Under quadruple-tank valve shift, two-query cleared-fault yield decreases from 77.78\% for the fixed portfolio to 16.67\% for learned ranking. A three-seed synthetic replication yields a mean temporal-selector deficit of 0.37 percentage points on unseen persistent faults. Predictive coverage likewise deteriorates under shift. Simulator replay and independent numerical checks support computational reproducibility, not physical validation. The results distinguish predictive discrimination from intervention yield and show why strong fixed and classical baselines, matched budgets and explicit witness criteria are necessary when assessing recovery under distribution shift.
+Fault diagnosis establishes whether a process is abnormal, but not whether an admissible intervention can restore its operating target. RECOVER-MTS is a simulation-based assessment framework that evaluates the discovery of recovery witnesses within a finite budget of policy simulations. A recovery witness is a trajectory that satisfies specified sampled validity and terminal dwell criteria. The framework compares history-based policy ranking with fixed and randomized portfolios and model-informed controllers on a modified Tennessee Eastman process, parameterized quadruple-tank dynamics, and two synthetic benchmark families. On familiar cleared faults in Tennessee Eastman, a learned ordering identifies witnesses for 30 of 66 eligible anchors at the first query, compared with 21 for the fixed ordering; the improvement is absent under persistent faults. Under quadruple-tank valve shift, two-query cleared-fault yield is 16.67\% for learned ranking and 77.78\% for the fixed portfolio. In the three-seed synthetic replication on unseen persistent faults, the learned temporal selector trails the fixed portfolio by 0.37 percentage points on average. Predictive coverage also deteriorates under distribution shift. Independent numerical integration and simulator replay establish computational consistency within the tested models. These findings show that predictive discrimination and finite-budget recovery yield are distinct evaluation objectives, and motivate matched-budget comparisons against strong control and selection baselines.
 \end{abstract}
 
 \begin{keyword}
@@ -46,45 +43,43 @@ Multivariate time series \sep Process simulation \sep Recovery assessment \sep D
 \end{frontmatter}
 
 \section{Introduction}
-Fault detection and diagnosis identify abnormal process conditions, whereas fault-tolerant control seeks to maintain or restore performance despite faults \citep{venkat2003,zhang2008}. Between these tasks lies a practical simulation question: given a particular abnormal state, which of the available interventions can restore the specified operating target without violating the modeled constraints? The answer depends on whether the disturbance persists, which interventions are available and how many simulations can be evaluated. Failure to observe recovery within a finite search is therefore not equivalent to infeasibility.
+A fundamental objective of process monitoring is to identify abnormal operating conditions before they develop into unacceptable deviations. Fault detection and diagnosis address the recognition and identification of abnormalities, whereas fault-tolerant control addresses the preservation or restoration of process performance \citep{venkat2003,zhang2008}. For simulation-based decision support, these tasks raise an additional question: given the state of a process when a disturbance is detected, can any of a specified set of interventions return the process to its target within a prescribed horizon while satisfying the model constraints? This question is conditional on the continuation of the disturbance, the available interventions and the number of simulations that can be evaluated.
 
-This distinction is particularly important when a policy selector is trained on historical observations from familiar operating regimes. Changes in faults, plant parameters or measurement quality may alter the relative effectiveness of candidate controllers, just as distribution shift can impair diagnosis and predictive calibration \citep{zhou2024,ovadia2019}. Accurate prediction of whether recovery is possible within a library does not necessarily imply accurate prioritization of individual interventions. A model-informed controller or a fixed portfolio covering diverse development scenarios may outperform learned rankings even when the latter exhibit high predictive discrimination.
+The distinction becomes particularly consequential when interventions are prioritized by models trained on historical operating data. A change in fault mechanism, plant parameters or measurement quality can alter the relative performance of candidate controllers. Distribution shift is already recognized as a challenge in process diagnosis and predictive uncertainty estimation \citep{zhou2024,ovadia2019}; its consequences for recovery assessment involve both prediction and the behavior of the closed-loop system. A classifier that accurately identifies whether a recovery trajectory exists in a policy library need not rank individual policies effectively. Conversely, a simple fixed portfolio covering diverse training scenarios may offer greater recovery yield than a highly discriminative learned model.
 
-We introduce RECOVER-MTS, a simulation-based framework for measuring finite-budget recovery witness discovery. A witness is a simulated trajectory beginning at an eligible abnormal anchor that satisfies both the specified sampled validity conditions and target dwell. Evaluation compares policy orderings on paired counterfactual branches from the same anchor, separates cleared and persistent disturbances, and distinguishes the full-library upper comparator from an unrestricted feasibility claim. The principal question is whether learning improves checked intervention yield at a matched query budget, particularly under held-out faults and dynamical families.
+This paper proposes RECOVER-MTS, a framework for simulation-based recovery assessment. Its central quantity is the proportion of eligible abnormal states for which at least one recovery witness can be identified within a finite query budget. A witness is a simulated trajectory satisfying both a validity predicate and a target dwell criterion. The assessment compares policy orderings on paired branches from the same initial state, with separate evaluations for cleared and persistent disturbances. The full-library yield serves as a reference ceiling for the tested interventions, rather than a certificate of unrestricted reachability. The research question is whether history-based ranking improves recovery yield under matched simulation budgets, and whether its advantage persists on held-out faults and dynamical families.
 
-The contributions are threefold. First, we formalize recovery witness yield and its relation to finite-library feasibility, search budget and uncertainty. Second, we compare learned ranking with fixed, randomized and classical control alternatives across industrial-process simulations and controlled synthetic systems, including a multi-seed replication and a separate continuous-gain search. Third, we examine the influence of measurement corruption and recovery definitions, and distinguish numerical verification from physical validation through simulator replay and independent computational checks. The aim is a comparative assessment method rather than a new recovery controller.
+The contributions are threefold. First, the paper formulates a recovery criterion and finite-budget estimator that distinguish observed recovery, library-conditioned feasibility and unresolved search. Second, it examines how history-based ranking, fixed portfolios, random ordering and model-informed control compare on two process simulations and two controlled synthetic benchmarks, including a three-seed replication and continuous-gain search. Third, it characterizes the sensitivity of recovery yield to observation corruption and target definitions, complemented by computational verification through simulator replay and independent numerical integration. The proposed contribution is an assessment methodology, not a new feedback-control law.
 
-\section{Related work}
+The remainder of the paper reviews related simulation, control and uncertainty research in Section~\ref{sec:related}, presents the recovery formulation in Section~\ref{sec:method}, and details the experimental design in Section~\ref{sec:design}. Section~\ref{sec:results} reports the comparative results, followed by numerical verification, discussion and conclusions.
+
+\section{Related work}\label{sec:related}
 \subsection{Process diagnosis and control}
-The Tennessee Eastman challenge provides a multivariable simulation benchmark for industrial process control \citep{downs1993}, with established decentralized feedback strategies \citep{ricker1996}. Prior studies combine fault recognition with controller reconfiguration \citep{adeli2020}, compare autoencoder-based diagnosis with principal component analysis \citep{xiao2023}, and address domain generalization across operating conditions \citep{zhou2024}. These studies motivate the present focus on transfer, but their diagnostic targets differ from the checked outcome of an intervention. RECOVER-MTS uses abnormality as the starting condition and assesses the performance of existing controller candidates; neither fault accommodation nor branched simulation is claimed as a novel control principle.
+The Tennessee Eastman process (TEP) is a widely used multivariable benchmark for process control \citep{downs1993}, including decentralized feedback designs \citep{ricker1996}. Research on this benchmark spans fault recognition and controller reconfiguration \citep{adeli2020}, autoencoder-based diagnosis compared with principal component analysis \citep{xiao2023}, and domain generalization across operating conditions \citep{zhou2024}. These approaches motivate the investigation of transfer across fault regimes. In contrast to diagnostic classification, the response variable in RECOVER-MTS is the outcome of an intervention initiated from an abnormal state. The framework evaluates existing controller candidates rather than proposing fault accommodation or counterfactual simulation as new control principles.
 
 \subsection{Simulation-based selection and reachability}
-Simulation optimization addresses the allocation of finite evaluations to competing decisions \citep{amaran2016}; ranking-and-selection approaches include marginal improvement procedures for top-$m$ selection \citep{liu2024}. Here the objective is not identification of a globally best expected-performance design but discovery of at least one checked recovery trajectory for each eligible anchor. The TE-GvA dataset and associated preprint also employ branched Tennessee Eastman simulation for counterfactual incident-response labels \citep{tegva2026,ruzbahani2026}. Our focus differs in its target-dwell and sampled validity predicates, fault- and family-shift comparisons, matched-budget portfolio evaluation and numerical verification.
+Simulation optimization allocates finite computational evaluations to competing decisions \citep{amaran2016}; ranking-and-selection methods include marginal improvement procedures for top-$m$ selection \citep{liu2024}. The present setting differs from the identification of a design with the best expected performance because success is defined separately for each eligible initial condition. The TE-GvA dataset and associated preprint use branched TEP simulation to derive counterfactual incident-response labels \citep{tegva2026,ruzbahani2026}. RECOVER-MTS instead evaluates a sampled validity and target-dwell condition across matched-budget policy portfolios, with explicit comparisons under fault and family shift.
 
 Reachability methods estimate or bound attainable states, including data-driven propagation with matrix zonotopes, statistical reachable-set estimation and dimension-reduced stochastic reachability \citep{alanwar2021,tebjou2023,hashemi2025}. A finite collection of realized policy trajectories, in contrast, cannot generally exclude all admissible trajectories. We retain this distinction: the nonlinear simulations produce individual witnesses, while a separate exact linear fixture illustrates the stronger mathematical conditions required for an infeasibility certificate.
 
 \subsection{Uncertainty and simulation credibility}
-Predictive calibration is sensitive to distribution shift \citep{ovadia2019}. Conformal prediction offers coverage under exchangeability, with weighted extensions for certain covariate shifts \citep{angelopoulos2023,tibshirani2019}; neither guarantee automatically extends to arbitrary new dynamics or faults. We therefore distinguish nominal coverage from observed episode- and group-level coverage. Following the distinction between simulation verification and validation \citep{sargent2013}, computational replay and numerical agreement establish narrower forms of reproducibility than empirical validation against an actual process. The quadruple-tank experiments use the published mathematical model \citep{johansson2000}, not new laboratory measurements.
+Predictive calibration is sensitive to distribution shift \citep{ovadia2019}. Conformal prediction provides coverage under exchangeability, with weighted extensions for particular covariate shifts \citep{angelopoulos2023,tibshirani2019}. Neither guarantee extends automatically to arbitrary changes in dynamics or fault mechanisms. The present study therefore reports empirical coverage separately at episode and group levels. The distinction between verification and validation \citep{sargent2013} is equally important: computational agreement does not establish that a model represents physical behavior accurately. Related simulation research on continuum robots uses multifidelity replay and model-gap sensitivity to assess command executability, rather than claiming physical certification from simulation \citep{wang2026simpat}. RECOVER-MTS addresses a different decision problem: identifying successful recovery trajectories from a finite candidate library and assessing how policy ranking transfers across disturbed dynamical systems. The quadruple-tank experiments are based on the published mathematical model \citep{johansson2000}, without new laboratory measurements.
 
-\section{Problem formulation}
+\section{Recovery assessment methodology}\label{sec:method}
 \subsection{Conditional simulation experiment}
 Let a system family be indexed by $g$ and a simulation episode by $i$. A multivariate observation sequence $\mathbf{o}_{i,-L:0}$ up to an anchor at time zero summarizes system history. The simulator state $s_0$ can include latent physical state, controller memory and random number state. For a specified post-anchor disturbance continuation $m\in\{0,1\}$ (cleared, persistent), consider
 \begin{equation}
- \begin{aligned}
-s_{t+1}&=F_g(s_t,u_t,d_t^{(m)},\xi_t),\\
-o_t&=G_g(s_t,\eta_t),\\
-u_t&=\pi_j(o_{0:t},z_t),
-\end{aligned}
+ s_{t+1}=F_g(s_t,u_t,d_t^{(m)},\xi_t),\qquad
+ o_t=G_g(s_t,\eta_t),\qquad
+ u_t=\pi_j(o_{0:t},z_t),
 \label{eq:dynamics}
 \end{equation}
 where $z_t$ denotes policy state and $\xi_t,\eta_t$ may represent simulated disturbance and observation variability. In continuous-time cases the first expression represents integration over the chosen step. An episode is eligible if the pre-anchor trajectory passes its specified validity check and its anchor lies outside the target band, except in synthetic S2, whose generator defines eligibility directly as an initial-state bound. These generator conventions are kept distinct; eligibility counts are never pooled across benchmarks.
 
 Let $E_i\in\{0,1\}$ denote eligibility under the specified benchmark convention. Let $e(t)$ be a benchmark-specific deviation measure and $\epsilon$ its target threshold. Let $D$ be a target dwell interval, $H$ a target recovery endpoint, and $H_v\ge H$ an endpoint for checking validity. Define
 \begin{align}
- \valid_{ijm}&=\ind\{\text{all recorded validity checks}\notag\\
-&\qquad\text{hold over }[0,H_v]\},\\
- T_{ijm}&=\ind\{e(t)\le\epsilon\text{ for each specified sample}\notag\\
-&\qquad\text{or block in }[H-D,H]\},\\
+ \valid_{ijm}&=\ind\{\text{all recorded validity checks hold over }[0,H_v]\},\\
+ T_{ijm}&=\ind\{e(t)\le\epsilon\text{ for each specified sample or block in }[H-D,H]\},\\
  \witness_{ijm}&=E_i\valid_{ijm} T_{ijm}.
 \label{eq:witness}
 \end{align}
@@ -100,25 +95,18 @@ Failure to find a witness is termed \emph{unresolved under this library and hori
 A policy ordering $r_i=(r_{i1},\ldots,r_{iP})$ may be fixed at development time or estimated from the observed pre-anchor history. With at most $B$ queries, evaluate candidate interventions from the same anchor in that order. Stop on the first witness, or exhaust the budget. Let $b_* = \min(B,P)$ for a positive integer budget $B$. Define
 \begin{align}
  Y_{im}(B;r)&=\max_{1\le b\le b_*} \witness_{i,r_{ib},m},\\
- Q_{im}(B;r)&=\min\bigl(\{b:\witness_{i,r_{ib},m}=1,\notag\\
-&\qquad 1\le b\le b_*\}\cup\{b_*\}\bigr).
+ Q_{im}(B;r)&=\min\left(\{b:\witness_{i,r_{ib},m}=1,\ 1\le b\le b_*\}\cup\{b_*\}\right).
 \end{align}
 The reported witness yield is the mean of $Y$ over eligible anchors. Conditional yield among anchors with at least one pool witness is a separate diagnostic. The mean number of queries is at most $B$, but may differ among approaches; actual simulator calls used to create the offline outcome table are not counted as deployment search queries. Full-pool $W^*$ is an upper comparator only for policies in that pool. A model-informed control method outside the pool can exceed that upper comparator because it enlarges the policy class.
 
 When all $P$ outcomes are available, a uniform random order without replacement has conditional expected yield
 \begin{equation}
- \begin{aligned}
-\Pr(Y(B)=1\mid M_i)&=1-\frac{\binom{P-M_i}{b_*}}{\binom{P}{b_*}},\\
-M_i&=\sum_j\witness_{ijm}.
-\end{aligned}
+ \Pr(Y(B)=1\mid M_i)=1-\frac{\binom{P-M_i}{b_*}}{\binom{P}{b_*}},\qquad M_i=\sum_j\witness_{ijm}.
 \label{eq:random}
 \end{equation}
 The numerator is zero when $P-M_i<b_*$. This expectation is used for the tank random comparator; the synthetic experiments also record realized random orderings. The greedy fixed order iteratively maximizes incremental development-set coverage:
 \begin{equation}
- \begin{aligned}
-r_b\in\arg\max_{j\notin S_{b-1}}\sum_{i\in \mathcal D}\ind\{\witness_{ijm}=1,\\
-\max_{\ell\in S_{b-1}}\witness_{i\ell m}=0\}.
-\end{aligned}
+ r_b\in\arg\max_{j\notin S_{b-1}}\sum_{i\in \mathcal D}\ind\{\witness_{ijm}=1,\max_{\ell\in S_{b-1}}\witness_{i\ell m}=0\}.
 \label{eq:greedy}
 \end{equation}
 The set coverage objective is monotone submodular (adding a candidate cannot cover more previously uncovered episodes after the selected set grows); greedy is a standard approach to cardinality-constrained submodular maximization \citep{nemhauser1978}. The fixed order in the main TEP experiment instead sorts development marginal witness rates, so comparisons are labeled by benchmark. The diversity gain of a larger library at a fixed budget is empirical; adding policies only guarantees nondecreasing full-pool yield, not a better fixed ranking.
@@ -126,25 +114,24 @@ The set coverage objective is monotone submodular (adding a candidate cannot cov
 Learned rankings estimate each policy's witness probability using only pre-anchor history and permitted conditioning information. In some synthetic models an auxiliary invalid-path head is used, with rank score $\widehat p_j-\lambda\widehat q_j$ for predicted witness $\widehat p_j$, invalidity $\widehat q_j$ and fixed $\lambda=0.15$. This score is a heuristic, not a certified risk bound. For the tank continuous-search comparison, prior queried trajectories may be used to propose a new gain; the policy-class difference is explicit.
 
 \subsection{Paired recovery assessment}
-Figure~\ref{fig:workflow} summarizes the evaluation. Each eligible anchor defines the common initial condition for the candidate policies under a specified fault continuation. Where supported by the simulator, the complete state and controller memory are restored; synthetic branches share the underlying anchor and random innovations. Predictors, fixed orderings and calibration procedures use their designated development groups. Test outcomes are then evaluated at matched maximum budgets, using the recorded validity and dwell predicates to determine whether a witness is found. The full-library comparator, negative controls and unresolved trajectories are retained. Sensitivity and replay analyses assess the robustness of the resulting comparisons; because these analyses were introduced throughout an iterative investigation, they are exploratory rather than preregistered confirmatory tests.
+Figure~\ref{fig:workflow} illustrates the paired simulation design. Each eligible anchor specifies the initial condition shared by all candidate policies under a given disturbance continuation. Where supported by the simulator, state and controller memory are restored before each branch; synthetic branches share the initial state and random innovations. Predictors, fixed orderings and calibration procedures are estimated solely from their designated development groups. On the test groups, matched-budget performance is computed from the recorded validity and dwell predicates, retaining the full-library comparator, negative controls and unsuccessful branches. Sensitivity and replay analyses are exploratory robustness assessments rather than preregistered confirmatory experiments.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.95\linewidth]{01_assessment_workflow.pdf}
-\caption{Schematic recovery trajectories from a shared anchor and illustrative witness evaluation at budget $B=2$. Conceptual schematic; produced with AI-assisted Matplotlib code.}
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.99\linewidth]{01_assessment_workflow.pdf}
+\caption{Schematic recovery trajectories from a shared anchor and illustrative witness evaluation at budget $B=2$. Conceptual diagram (AI-assisted plotting code).}
 \label{fig:workflow}
-\end{figure*}
+\end{figure}
 
 \subsection{Group inference and uncertainty}
-For paired selector comparison, let $d_i=Y_{im}(B;r)-Y_{im}(B;r_0)$. We compute the episode-weighted mean within the benchmark and report whole-group resampling intervals \citep{field2007}. Test groups are simulation seeds for TEP (conditional on the crossed fault grid) and plant families for the tank and synthetic benchmarks. Depending on the original protocol, group bootstrap means are either episode-weighted or equally family-weighted; the tank panels have balanced cells. Intervals are descriptive, unadjusted percentile intervals. Four held-out families in the first synthetic suite, eight seed clusters in TEP, and eight held-out tank families per regime limit inferential precision despite substantial numbers of simulated trajectories. For the final synthetic three-seed replication, the same test episodes are reused across training seeds. We average seed-specific differences within each episode and resample families, rather than treating repeated predictions as independent tests.
+For paired comparison of two orderings, let $d_i=Y_{im}(B;r)-Y_{im}(B;r_0)$. The mean difference is computed over eligible episodes, and uncertainty is estimated by resampling whole groups \citep{field2007}. Groups correspond to simulation seeds in TEP, conditional on its crossed fault grid, and to plant families in the remaining benchmarks. Bootstrap means are episode-weighted or equally family-weighted according to the benchmark protocol; the tank cells are balanced. The resulting percentile intervals are descriptive and unadjusted. The number of independent test groups is limited to four held-out families in S1, eight seed groups in TEP and eight held-out tank families per regime. In the three-seed S2b replication, test episodes are shared across training seeds. Seed-specific paired differences are averaged within each episode before families are resampled, avoiding the treatment of repeated predictions as independent observations.
 
-The mining target is $W^*$, evaluated using area under the ROC curve (AUROC; \citealp{fawcett2006}), average precision and Brier score \citep{brier1950}. Conformal prediction sets \citep{angelopoulos2023} calibrated by independent groups are also checked. The TEP group score aggregates the worst nonconformity within a calibration seed group; observed simultaneous seed-group coverage is reported, including the fraction of rows covered. The first synthetic suite uses episode-based split calibration for the TCN and reports row coverage (conditional on its simulator mixture). We do not map one coverage estimand to the other. Under shifts, all coverage results are descriptive and do not certify a false-witness rate. Calibration quality in the tank experiments is assessed by Brier score and ten equal-width probability-bin expected calibration error (ECE; \citealp{guo2017}), averaged over correlated policy outcomes.
+Binary library-feasibility prediction uses $W^*$ as the target. Discrimination is evaluated by the area under the receiver operating characteristic curve (AUROC; \citealp{fawcett2006}) and average precision, with the Brier score \citep{brier1950} measuring probability accuracy. Conformal prediction sets \citep{angelopoulos2023} are also evaluated. For TEP, the calibration score is the maximum nonconformity within a seed group; both simultaneous seed-group coverage and episode-level coverage are reported. The S1 temporal convolutional model uses episode-based split calibration and evaluates row-level coverage conditional on the simulator mixture. These quantities have different estimands and are not combined. In the quadruple-tank experiments, probability calibration is characterized by the Brier score and expected calibration error (ECE; \citealp{guo2017}) using ten equal-width probability bins, averaged over correlated policy outcomes. Coverage under shift remains an empirical diagnostic rather than a guarantee of recovery.
 
-\FloatBarrier
-\section{Simulation design}
+\section{Simulation design}\label{sec:design}
 \subsection{Benchmark design}
-The evaluation comprises two process models and two controlled synthetic benchmarks. Table~\ref{tab:inventory} summarizes the simulation cohorts and independent test groups; S1 mining and ranking share one generated dataset. The modified TEP simulator and the tank model are computer models of industrial-process topologies; no physical trajectories were collected. Synthetic trajectories are controlled stress tests for transferring rankings, not chemical-plant data.
+Two process models and two synthetic dynamical benchmarks are used to examine recovery under different sources of distribution shift (Table~\ref{tab:inventory}). TEP evaluates transfer to unseen fault mechanisms, the quadruple-tank model evaluates transfer across valve-split regimes, and the synthetic benchmarks evaluate transfer across parameterized system families. The S1 prediction and ranking analyses use the same simulated episodes. The two process models represent industrial-process dynamics; no physical trajectories were collected. The synthetic benchmarks are controlled experiments on model behavior rather than measurements of chemical plants.
 
-\begin{table*}[t]
+\begin{table}[htbp]
 \centering\small
 \caption{Simulation cohorts and policy libraries.}
 \label{tab:inventory}
@@ -155,12 +142,12 @@ TEP pilot & 120 anchors; 720 main branches & 8 seeds, five disturbance IDs, thre
 TEP main study & 486 anchors; 5,832 branches & 8 test seeds; 66 seen and 26 unseen out-of-band anchors; shared anchors across modes & 5 feedback + hold\\
 TEP replay & 24 anchors; 288 branches & 12 historical and 12 fresh anchors; 6 fresh out-of-band & same 6\\
 Four-tank & 864 anchors; 15,552 clean branches & 48 families: 24 fit, 8 development, 8 interpolation, 8 valve-shift; 144 test anchors per regime & 9; MPC separate\\
-Synthetic S1 & 147,456 planned; 134,495 eligible & 8 familiar / 4 unseen families; mining and ranking share dataset & 8\\
+Synthetic S1 & 147,456 planned; 134,495 eligible & 8 familiar / 4 unseen families; prediction and ranking share dataset & 8\\
 Synthetic S2a & 221,184 planned; 196,536 eligible & 32 families; 12 unseen; separate generator seed and library & 16 including core 8\\
 Synthetic S2b & 188,416 planned; 167,068 eligible & 40 families; 20 unseen; 3 training seeds share same test data & same 16\\
 \bottomrule
 \end{tabularx}
-\end{table*}
+\end{table}
 
 \subsection{Modified Tennessee Eastman}
 We use TEP Studio 0.1.1 \citep{tepstudio}, a modified implementation of the original Tennessee Eastman model \citep{downs1993}. The Ricker-style decentralized controller is supplied by the simulator, inspired by established decentralized control \citep{ricker1996}; this controller implementation is not independently validated against the original source. The measured history has 41 channels and the actuator sequence has 12 elements. The six monitored outputs are reactor pressure, temperature and level, separator level and temperature, and stripper level. The nominal band is constructed from nonoverlapping $0.05$ h block means after an initial $0.5$ h warmup in independent nominal simulations. With median $\mu_r$ and scaled median absolute deviation $\sigma_r$ (floored at $10^{-6}$), define
@@ -173,7 +160,7 @@ The main TEP experiment uses integration steps $0.0005$ h, a $0.5$ h warmup, fau
 
 From a restored simulator and controller snapshot, candidate policies continue existing feedback, reset controller memory immediately, reset at $0.25$ h, reset at $0.50$ h, or reset twice (immediately and at $0.50$ h). Holding the previous implemented input is a negative control outside the candidate pool. The examined resets are simulation-only comparators, not instructions for operating any actual chemical plant.
 
-For ranking, 188 pre-anchor features consist of the last value, mean, standard deviation and change of 41 observations, plus last and mean of 12 actuator channels, measured during the last $0.25$ h. Separate random forests \citep{breiman2001} (200 trees, maximum depth 5, minimum leaf size 4) predict witness outcome for each policy using outside-band development anchors. Fixed ranks use development marginal yield. Binary mining is evaluated separately with logistic regression, random forest, condition lookup, raw anchor score and prior. The primary history-logistic classifier is fixed before evaluating test sets. Calibration and resampling use whole seed groups.
+For ranking, 188 pre-anchor features consist of the last value, mean, standard deviation and change of 41 observations, plus last and mean of 12 actuator channels, measured during the last $0.25$ h. Separate random forests \citep{breiman2001} (200 trees, maximum depth 5, minimum leaf size 4) predict witness outcome for each policy using outside-band development anchors. Fixed ranks use development marginal yield. Binary library-feasibility prediction is evaluated separately with logistic regression, random forest, condition lookup, raw anchor score and prior. The primary history-logistic classifier is fixed before evaluating test sets. Calibration and resampling use whole seed groups.
 
 In the pilot, the main step was $0.005$ h; two finer $0.0005$ h panels repeat selected cases and recalibrate the nominal band. One fine panel was outcome-informed to include positive cases. The pilot serves as development and replay evidence, not an independent confirmatory dataset. The reference-resolution design provides the primary TEP comparison.
 
@@ -181,9 +168,9 @@ In the pilot, the main step was $0.005$ h; two finer $0.0005$ h panels repeat se
 We use the nonlinear mass balances of \citet{johansson2000}, with tank levels $h_i$, areas $A_i$, outlet areas $a_i$, gravitational acceleration $g_0=981\,\mathrm{cm/s^2}$, voltages $v_j$, pump coefficients $k_j$, valve splits $\gamma_j$, and simulated actuator effectiveness $\alpha_j$. Define outflow $q_i=a_i\sqrt{2g_0h_i}$ and pump flow $p_j=\alpha_jk_jv_j$. The model is
 \begin{equation}
 \begin{aligned}
-A_1\dot h_1&=-q_1+q_3+\gamma_1p_1,\\
+A_1\dot h_1&=-q_1+q_3+\gamma_1p_1,&
 A_2\dot h_2&=-q_2+q_4+\gamma_2p_2,\\
-A_3\dot h_3&=-q_3+(1-\gamma_2)p_2,\\
+A_3\dot h_3&=-q_3+(1-\gamma_2)p_2,&
 A_4\dot h_4&=-q_4+(1-\gamma_1)p_1.
 \end{aligned}
 \label{eq:tank}
@@ -194,11 +181,11 @@ Families are split 24 train, 8 development, 8 held-out interpolation, and 8 held
 
 Figure~\ref{fig:trace} gives an illustrative stored trajectory pair from the held-out valve-shift families under persistence. The first eligible anchor in ascending identifier order with a valid LQI-light witness and a valid but unresolved PI-mid trajectory was selected to demonstrate the label, not to estimate prevalence or represent the average response (anchor 754, family 41). Both trajectories satisfy the sampled 480 s validity check; only LQI-light satisfies the shaded 210--240 s dwell below the 0.7 cm target. Solid and dashed pump-command curves denote pumps 1 and 2.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.9\linewidth]{02_witness_trajectory.pdf}
-\caption{Illustrative shifted persistent-fault anchor: tracking error and pump commands for LQI-light and PI-mid. Plotted from archived simulation data using AI-assisted Matplotlib code.}
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.98\linewidth]{02_witness_trajectory.pdf}
+\caption{Illustrative shifted persistent-fault anchor: tracking error and pump commands for LQI-light and PI-mid. Simulation data; AI-assisted plotting code.}
 \label{fig:trace}
-\end{figure*}
+\end{figure}
 
 \paragraph{Control library.}
 The nine candidates are nominal input hold, proportional feedback, four PI settings, nominal-model decoupled PI, and two nominal-model linear-quadratic integral (LQI) controllers. All use input clipping and a common capped integral state. For the decentralized candidates, with tracking error $e$ in the lower two tanks and cumulative $z$, $v=\mathrm{clip}(v^0-k_p e-k_i z)$; gain pairs are $(0.15,0)$, $(0.22,0.006)$, $(0.45,0.02)$, $(0.8,0.05)$ and $(1.4,0.10)$. Decoupling uses a pseudoinverse of nominal static gain. LQI computes a discrete Riccati solution for the nominal linearization augmented by two integral states, with full-state observation and two different input penalties. These methods know the nominal plant model, including in held-out families, but not the actual fault strength. This is an information advantage over raw-history learning and is intentionally reported.
@@ -219,15 +206,14 @@ S2 changes the synthetic generator and the candidate diversity: eight state dime
 \end{equation}
 Observation noise and disturbance magnitude increase on unseen families. The nominal pseudoinverse maps gain-weighted observed proportional, accumulated and difference terms to slew-limited inputs. The family-specific matrices are sampled from the synthetic generator rather than fitted to process measurements. Branches share observation and process innovations across policies. Eligibility requires initial $\|x_0\|_\infty\le 2.4$, validity requires the same bound along sampled states, and the final four RMS state magnitudes must not exceed 0.32. Candidate variants vary proportional gain, integral/difference terms, slew and gain ramp. The 16-candidate pool incorporates eight core policies, for which an independent fixed ordering is also assessed. A robust temporal network has witness and invalidity heads; ranking uses the fixed $0.15$ penalty. Static, ordinary TCN, robust without penalty, random and greedy static comparators are retained.
 
-S2a uses 32 system families, including 12 unseen; S2b uses a new generator seed with 40 families and 20 unseen. Both separate train (12 families), validation (4), calibration (4) and unseen families; seen tests reuse training family identities with separately generated episodes. Three training seeds (271, 587, 991) on S2b fit static, TCN and robust TCN architectures. Histories are normalized using training statistics. The primary S2a contrast and S2b replication contrast are unseen persistent-fault yield at budget two, robust TCN versus fixed full-16 greedy. This contrast is reported even when negative. Architectures, losses, hyperparameters and family definitions are specified in the supplementary methods and archived code.
+S2a comprises 32 system families, including 12 unseen families. S2b uses a new generator seed and 40 families, of which 20 are unseen. Both designs partition the remaining families into training (12), validation (4) and calibration (4); the seen-family test episodes are independently generated within training family identities. Three training seeds (271, 587, 991) are used in S2b for the static, TCN and invalidity-aware TCN architectures. History normalization uses training-set statistics. The principal comparison for both S2a and S2b is the two-query yield of the invalidity-aware TCN and the greedy fixed 16-policy portfolio under persistent faults in unseen families. The supplementary methods provide the model architectures, loss functions, hyperparameters and family definitions.
 
-\FloatBarrier
-\section{Results}
+\section{Results}\label{sec:results}
 \subsection{Tennessee Eastman: recovery across fault regimes}
-The pilot contained 58 eligible abnormal anchors out of 120 main-grid anchors. At least one candidate recovered 23/58 under clearing and 13/58 under persistence. The fine panels cannot be treated as further independent samples. The larger reference-resolution experiment has 240 eligible out-of-band anchors: 50 development, 98 calibration, 66 seen-fault test and 26 unseen-fault test anchors. The reference tolerance was 5.06965 normalized block-score units; 393/400 blocks from eight separate nominal test simulations fell inside it; blocks within a run are temporally correlated. This empirical check is not a pointwise probability guarantee.
+Of the 120 anchors in the TEP pilot, 58 satisfied the eligibility criterion. At least one candidate produced a recovery witness for 23 of these anchors under clearing and 13 under persistence. The finer-resolution panels contain repeated cases and do not constitute independent samples. The primary reference-resolution experiment yielded 240 eligible anchors: 50 for development, 98 for calibration, 66 for seen-fault testing and 26 for unseen-fault testing. Its nominal threshold was 5.06965 normalized block-score units. Across eight independent nominal test simulations, 393 of 400 blocks lay within this threshold. The latter proportion describes the empirical behavior of the operating-band proxy; within-run temporal correlation precludes treating the blocks as independent trials.
 
-\begin{table}[!htbp]
-\centering\small\setlength{\tabcolsep}{3pt}
+\begin{table}[htbp]
+\centering\small
 \caption{TEP test yield at maximum budget one. Numerators count anchors with a checked witness; the oracle uses all five feedback candidates.}
 \label{tab:tep}
 \begin{tabular}{@{}llrrrr@{}}
@@ -240,29 +226,29 @@ Unseen & Persistent & 26 & 8 & 8 & 9\\\bottomrule
 \end{tabular}
 \end{table}
 
-Figure~\ref{fig:tep} contrasts learned (solid) and fixed (dashed) orderings; terminal labels give the full-pool witness counts. Specifically, on the seen cleared-fault anchors, the first learned query improves on the development-fixed first query by 9/66 (13.64 percentage points; reported seed-resampling interval 11.76 to 16.92 points). This gain is budget-specific: at two queries the learned order remains at 30/66 while the fixed order finds 32/66; both orders coincide at three queries. Neither selector improves on the other under seen persistent faults at budget one. On unseen clearing, a single immediate controller reset finds 8/26, exceeding the learned first query (4/26) and fixed first query (2/26). This single-policy result underscores the danger of choosing a weak fixed comparator after seeing the test grid. The full pool can recover 19/26. At budget two or three, learned yields 7/26 and 13/26 versus 4/26 and 11/26 for fixed. At full budget both converge by construction. Under unseen persistence both start at 8/26, leaving only one additional anchor recoverable by any of the five policies. These conditional ceilings are not global infeasibility rates.
+Table~\ref{tab:tep} and Fig.~\ref{fig:tep} show that the effect of learned policy ranking depends on fault continuation and query budget. Under familiar cleared faults, the learned first query identifies 30 of 66 witnesses, compared with 21 for the development-fixed order, an improvement of 13.64 percentage points (seed-resampling interval: 11.76--16.92 points). At two queries, the learned order remains at 30, while the fixed order reaches 32; the orderings coincide at three queries. Under familiar persistent faults, both identify 15 witnesses at the first query. On unseen cleared faults, an immediate controller reset alone recovers 8 of 26 anchors, exceeding the learned (4) and development-fixed (2) first queries. At budgets two and three, the learned ordering achieves 7 and 13 witnesses, compared with 4 and 11 for the fixed ordering. Both converge to the full-library count of 19. Under unseen persistence, both identify 8 witnesses at budget one and the full library identifies only 9. These results establish a limited, budget-dependent ranking advantage rather than a general improvement under distribution shift.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.9\linewidth]{03_tep_budget.pdf}
-\caption{TEP witness yield across query budgets, fault splits and disturbance continuations. Plotted from archived simulation data using AI-assisted Matplotlib code.}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.94\linewidth]{03_tep_budget.pdf}
+\caption{TEP witness yield across query budgets, fault splits and disturbance continuations. Simulation data; AI-assisted plotting code.}
 \label{fig:tep}
-\end{figure*}
+\end{figure}
 
-Binary history-based mining is easier on familiar faults: the archived primary logistic model has AUROC 1.000 in both seen continuations. On unseen clearing its AUROC is 0.489; on unseen persistence it is 0.882. The nominal 90\% seed-group conformal sets cover 5/8 and 6/8 seen test seed groups (cleared and persistent), falling to 0/8 and 4/8 on unseen groups. These are group-level coverage fractions, not row-level accuracies. The fault-conditioned data distribution changes; the calibration result is a warning diagnostic, not a valid guarantee for the unseen grid. Small seed-group counts and the difference in fault composition prevent strong inference from the high seen AUROC.
+The binary feasibility classifier exhibits stronger discrimination on familiar faults, with AUROC 1.000 under both disturbance continuations for the primary logistic model. On unseen faults, AUROC falls to 0.489 under clearing and 0.882 under persistence. The nominal 90\% conformal sets cover 5 of 8 and 6 of 8 seen seed groups for clearing and persistence, respectively; on unseen groups, these counts deteriorate to 0 of 8 and 4 of 8. The coverage failure is consistent with a change in the fault-conditioned distribution. Given the small number of seed groups, the high seen-fault AUROC should not be interpreted as evidence of reliable transfer.
 
-The observed coverage diagnostics are displayed separately by episode and seed group in Fig.~\ref{fig:tepcoverage}; the dashed 90\% target applies to the seed-group calibration procedure, not to the episode-level diagnostic.
+Figure~\ref{fig:tepcoverage} distinguishes empirical episode-level and seed-group coverage. The dashed line indicates the nominal 90\% target for the group-level calibration procedure.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.9\linewidth]{04_tep_uncertainty.pdf}
-\caption{TEP prediction-set coverage by episode and seed group; dashed line marks the nominal group-level target. Plotted from archived simulation data using AI-assisted Matplotlib code.}
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.98\linewidth]{04_tep_uncertainty.pdf}
+\caption{TEP prediction-set coverage by episode and seed group; dashed line marks the nominal group-level target. Simulation data; AI-assisted plotting code.}
 \label{fig:tepcoverage}
-\end{figure*}
+\end{figure}
 
 \subsection{Four-tank: selector performance under valve shift}
-Table~\ref{tab:tank} and Fig.~\ref{fig:tank} compare methods at a maximum of two queries on 144 anchors per held-out regime. The separate nominal MPC is a single evaluated trajectory, not a two-query selector. Nominal-model LQI candidates provide strong fixed coverage on the valve-shift group. The learned logistic portfolio matches fixed on interpolated clearing but loses 61.11 percentage points on shifted clearing (family-bootstrap interval $[-75.71,-40.28]$ points). For shifted persistence, the paired difference is $-3.47$ points ($[-8.33,0.69]$). Random order is substantially less competitive on shifted persistence, whereas on shifted clearing it exceeds the learned selector. There is no common learned advantage across modes.
+At a maximum of two queries, the test portfolios are evaluated on 144 anchors per regime and continuation (Table~\ref{tab:tank}, Fig.~\ref{fig:tank}). The nominal MPC comparator uses a single simulation per anchor. Under interpolated clearing, learned and fixed portfolios both achieve complete recovery yield. Under valve-shift clearing, the learned portfolio achieves 16.67\%, compared with 77.78\% for the fixed portfolio, a paired deficit of 61.11 percentage points (family-bootstrap interval: $[-75.71,-40.28]$). The corresponding deficit under persistent faults is 3.47 points ($[-8.33,0.69]$). Random ordering performs better than learned ranking under shifted clearing but is substantially less effective under shifted persistence. The change in valve regime thus affects the relative performance of the candidate-ranking strategies, with no consistent advantage for the learned portfolio.
 
-\begin{table}[!htbp]
-\centering\small\setlength{\tabcolsep}{3pt}
+\begin{table}[htbp]
+\centering\small
 \caption{Four-tank witness yield (\%) with a maximum of two queries; 144 anchors in each column. Uniform random is its exact expectation over random orderings. MPC uses a single simulation per anchor.}
 \label{tab:tank}
 \begin{tabular}{@{}lrrrr@{}}
@@ -278,19 +264,19 @@ Nominal MPC (one) & 100.00 & 85.42 & 85.42 & 76.39\\\bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.92\linewidth]{05_tank_selector.pdf}
-\caption{Four-tank witness yield at budget two and paired learned-minus-fixed effects (95\% family-bootstrap intervals). Plotted from archived simulation data using AI-assisted Matplotlib code.}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.96\linewidth]{05_tank_selector.pdf}
+\caption{Four-tank witness yield at budget two and paired learned-minus-fixed effects (95\% family-bootstrap intervals). Simulation data; AI-assisted plotting code.}
 \label{fig:tank}
-\end{figure*}
+\end{figure}
 
-For the policy-level probabilities, Brier scores from interpolation to shift increase from 0.0185 to 0.5223 (cleared) and from 0.0527 to 0.3764 (persistent); ECE respectively increases from 0.0110 to 0.5329 and from 0.0327 to 0.3931. Although nominal valve splits are supplied as features, the training regime provides no observations on the other side of the zero transition. A linear statistical score in the input features is not an adequate substitute for modeling this changed feedback regime.
+Probability estimation also deteriorates across the valve shift. Brier scores increase from 0.0185 to 0.5223 under clearing and from 0.0527 to 0.3764 under persistence; ECE increases from 0.0110 to 0.5329 and from 0.0327 to 0.3931, respectively. Although the nominal valve splits are included among the predictor inputs, the training families do not span the zero-regime transition. The degradation is therefore consistent with extrapolation across a change in the nominal dynamics, rather than a lack of access to the valve-split measurements alone.
 
 \paragraph{Gradient-free search.}
 The separate PI-gain experiment uses 27,648 candidate trajectory evaluations (Fig.~\ref{fig:continuous}). The curves average three search seeds, with bands showing their minimum and maximum rather than confidence intervals. Adaptive perturbation does not consistently improve on independent log-uniform proposals (Table~\ref{tab:search}); its shifted cleared-fault yield is lower at both budgets. This result does not compare equivalent policy classes to the fixed nine-candidate portfolio: the PI search excludes the richer LQI, decoupled and MPC classes. It does show that a simple feedback-guided continuous search is not sufficient to solve this transfer problem within eight simulations.
 
-\begin{table}[!htbp]
-\centering\small\setlength{\tabcolsep}{3pt}
+\begin{table}[htbp]
+\centering\small
 \caption{Mean cumulative witness yield (\%) across three search seeds on the PI-only gain box, 144 anchors per regime and mode.}
 \label{tab:search}
 \begin{tabular}{@{}llrrrr@{}}
@@ -305,18 +291,18 @@ Uniform & 8 & 44.44 & 20.14 & 99.54 & 94.21\\\bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.92\linewidth]{06_continuous_search.pdf}
-\caption{Continuous PI-gain search under valve shift; bands indicate the range across three search seeds. Plotted from archived simulation data using AI-assisted Matplotlib code.}
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.96\linewidth]{06_continuous_search.pdf}
+\caption{Continuous PI-gain search under valve shift; bands indicate the range across three search seeds. Simulation data; AI-assisted plotting code.}
 \label{fig:continuous}
-\end{figure*}
+\end{figure}
 
 \subsection{Synthetic benchmarks: discrimination and intervention yield}
-On S1, the familiar-family temporal models discriminate persistent-fault finite-pool feasibility much better than the static logistic baseline, but transfer reverses this picture (Table~\ref{tab:mine}, Fig.~\ref{fig:syn}). The TCN seen persistent AUROC is 0.9652; on unseen families it is 0.6940, below the static logistic value 0.6992. Nominal 90\% row-level TCN coverage is 90.28\% and 89.75\% on seen clearing and persistence, but on unseen families it falls to 75.74\% and 76.25\%. Direct policy ranking on the same episodes gives a different result: the contrast of the pairwise-loss TCN against fixed at unseen persistent budget two is approximately $-0.013$ percentage points. Consequently neither the binary task nor the temporal architecture alone guarantees intervention yield.
+The S1 results reveal a distinction between discriminative accuracy and intervention yield (Table~\ref{tab:mine}, Fig.~\ref{fig:syn}). For persistent faults in seen families, the TCN achieves an AUROC of 0.9652, compared with 0.7062 for static logistic regression. On unseen families, the TCN declines to 0.6940, below the logistic baseline of 0.6992. With a nominal 90\% target, TCN episode-level coverage is 90.28\% and 89.75\% under seen clearing and persistence, respectively, but decreases to 75.74\% and 76.25\% on unseen families. In the complementary policy-ranking experiment on these episodes, the pairwise-loss TCN differs from the fixed ordering by approximately $-0.013$ percentage points at budget two under unseen persistent faults. Higher in-distribution classification accuracy does not, in these experiments, imply improved intervention selection.
 
-\begin{table}[!htbp]
-\centering\small\setlength{\tabcolsep}{3pt}
-\caption{Synthetic S1 binary mining AUROC on distinct seen and unseen test episodes. Same outcomes are used for the S1 ranking experiment.}
+\begin{table}[htbp]
+\centering\small
+\caption{Synthetic S1 library-feasibility AUROC on distinct seen and unseen test episodes. Same outcomes are used for the S1 ranking experiment.}
 \label{tab:mine}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -331,24 +317,24 @@ Transformer & .9434 & .9572 & .8479 & .6725\\\bottomrule
 \end{tabular}
 \end{table}
 
-S2a introduces more diverse interventions and a robust TCN with an invalidity head. Its primary held-out persistent-fault contrast is nevertheless negative: $17.001\%$ versus $18.418\%$ for the full-library fixed comparator, a deficit of 1.417 points (12 families, 27,375 episodes; interval $[-2.406,-0.624]$). The random comparator gives 18.612\%, and the library oracle 21.764\%. In S2b we change the generator seed, use 20 unseen families and three training seeds. The fixed full-library yield is 18.599\%; robust temporal yields are 18.212\%, 18.069\%, and 18.393\%. Their mean is 18.225\%, with a paired seed-averaged deficit of 0.374 points (family-bootstrap interval $[-0.968,0.022]$). The fixed core-eight variant (19.642\%), random (18.907\%) and oracle (21.650\%) contextualize the difficulty of selecting under shift. Although the replicated deficit approaches zero, it does not establish improvement or equivalence. Diversity of the library and learned prioritization are separate design choices; a larger library need not provide greater yield at a fixed budget.
+In S2a, the invalidity-aware TCN achieves 17.001\% yield under unseen persistent faults at budget two, compared with 18.418\% for the fixed 16-policy portfolio. The paired deficit is 1.417 percentage points (12 families, 27,375 episodes; interval $[-2.406,-0.624]$). Random ordering and full-library evaluation achieve 18.612\% and 21.764\%, respectively. In S2b, the fixed full-library portfolio yields 18.599\%, while the three robust temporal models achieve 18.212\%, 18.069\% and 18.393\%. The mean temporal yield of 18.225\% corresponds to a seed-averaged deficit of 0.374 points (family-bootstrap interval $[-0.968,0.022]$). The fixed core-eight portfolio achieves 19.642\%, random ordering 18.907\% and full-library evaluation 21.650\%. The smaller deficit in S2b does not establish superiority or equivalence. These results also show that the size of the candidate library and the effectiveness of its prioritization are separate properties.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.92\linewidth]{07_synthetic_transfer.pdf}
-\caption{Synthetic persistent-fault discrimination (S1) and unseen-family ranking effects at budget two (S2). Plotted from archived simulation data using AI-assisted Matplotlib code.}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.96\linewidth]{07_synthetic_transfer.pdf}
+\caption{Synthetic persistent-fault discrimination (S1) and unseen-family ranking effects at budget two (S2). Simulation data; AI-assisted plotting code.}
 \label{fig:syn}
-\end{figure*}
+\end{figure}
 
 \subsection{Robustness to observation quality and endpoint choice}
 The four-tank clean, corrupted and clean-repeat trajectories (Fig.~\ref{fig:robust}) total 41,472 additional simulations, with correlated perturbation settings rather than independent new physical samples. Observation corruption acts on feedback measurements, not on the physical-state witness check. This is an important distinction: a missing or biased sensor cannot directly turn an incorrect trajectory into a correct label. One nominal-model LQI variant achieves 82.64\% shifted persistent yield under clean feedback. At 1 cm observation noise it drops to 52.08\%; under compound 0.5 cm noise, 20\% missingness and outage it is 67.36\%. These experiments demonstrate dependence of the simulated closed loop on usable feedback even when its nominal control model is known.
 
 The 36 combinations of target threshold, dwell and recovery horizon are applied to the same nominal trajectories, retaining the full 480 s validity follow-up. Figure~\ref{fig:robust}(b) shows the 30 s dwell slice; the outlined cell denotes the primary setting. Only evaluated observation conditions are displayed, without interpolation. The corresponding shifted persistent LQI rates span 9.72--100\%. The range is sensitivity, not a confidence interval; changing the target changes the quantity being assessed. Selecting a favorable threshold after observing yield would be circular. We therefore retain the main 0.7 cm, 30 s dwell and 240 s endpoint and show the sensitivity grid separately.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.92\linewidth]{08_observation_and_target_robustness.pdf}
-\caption{Four-tank LQI-light robustness to measurement corruption and recovery-target sensitivity under shifted persistent faults. Plotted from archived simulation data using AI-assisted Matplotlib code.}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.96\linewidth]{08_observation_and_target_robustness.pdf}
+\caption{Four-tank LQI-light robustness to measurement corruption and recovery-target sensitivity under shifted persistent faults. Simulation data; AI-assisted plotting code.}
 \label{fig:robust}
-\end{figure*}
+\end{figure}
 
 \section{Numerical verification}
 \subsection{Simulator and trace replay}
@@ -364,11 +350,11 @@ To illustrate the distinction between failed search and a sound model-conditiona
 
 \FloatBarrier
 \section{Discussion}
-The experiments indicate that recovery assessment and predictive discrimination are distinct objectives. In TEP, history-based selection improves first-query yield for familiar cleared faults but not for persistent faults, and its advantage diminishes when additional policies can be evaluated. The quadruple-tank study provides a complementary, mechanistically interpretable example: a shift across nominal zero regimes substantially reduces learned yield, while nominal-model feedback retains considerable recovery capability. Similarly, stronger familiar-family classification in S1 does not translate to robust intervention ranking, and the two S2 studies do not demonstrate an advantage for the invalidity-aware temporal model under unseen persistent faults.
+The comparative experiments identify a recurring distinction between predicting whether recovery is attainable within a tested library and allocating limited simulations to the interventions most likely to achieve it. TEP demonstrates that learned ranking can improve first-query yield on familiar cleared faults, but that its advantage can disappear as the budget increases or the disturbance persists. The quadruple-tank results provide a mechanistically interpretable counterexample: the valve shift crosses a nominal zero-regime boundary, and history-based selection deteriorates considerably despite the availability of effective nominal-model controllers. The synthetic benchmarks reinforce this finding through a separate comparison of discrimination and ranking, including a three-seed replication in which an invalidity-aware temporal model does not outperform a fixed portfolio on unseen persistent faults.
 
-These observations have implications for the design of simulation-based recovery studies. First, the target dwell, validity predicate and candidate library must be specified independently of the observed comparison: the sensitivity analysis demonstrates that altering the target can substantially change witness yield. Second, learned ranking should be assessed against coverage-oriented fixed portfolios, random search and relevant classical control strategies. The full-library comparator helps separate failure of ranking from limitations of the candidate repertoire; the continuous PI search further shows that enlarging the search space within a restricted controller class need not improve performance within a small budget. Third, the deterioration of predictive coverage under shift cautions against interpreting nominal calibration as assurance of recovery.
+Three implications follow for simulation-based recovery assessment. First, the recovery endpoint, validity conditions and candidate policy set should be stated before the comparative evaluation. The target-sensitivity experiment shows that altering the target changes the observed recovery yield, so results obtained under different criteria are not directly interchangeable. Second, assessment of learned ranking requires competitive fixed portfolios, randomized ordering and relevant classical control methods. The full-library result separates failures of prioritization from limited availability of recovering interventions within the candidate set. The continuous-gain experiment further indicates that extending the search to a continuous parameter domain does not, by itself, improve finite-budget performance. Third, the decline in empirical coverage under distribution shift motivates the separate evaluation of uncertainty rather than using in-distribution discrimination as evidence of reliable recovery decisions.
 
-The comparative value of RECOVER-MTS thus lies in identifying where learned selection is useful and where additional model knowledge, policy diversity or search may be required. A controlled comparison must nevertheless account for information differences: nominal-model controllers exploit known dynamics, while adaptive gain search observes the outcomes of previous simulations. Neither is an information-equivalent substitute for the history-only ranker. The negative and inconclusive contrasts delimit the empirical contribution rather than establish universal superiority of any alternative.
+The framework is intended to support the selection of an appropriate simulation-based decision strategy, including circumstances under which model knowledge or policy diversity is preferable to history-based ranking. Its comparisons are conditional on the information available to each strategy: nominal-model feedback uses known dynamics, whereas adaptive gain search uses the outcomes of previous simulations. These alternatives are not information-equivalent replacements for a history-only ranker. The negative and inconclusive results therefore characterize the tested conditions under which the learned methods fail to demonstrate a benefit, rather than establishing the universal superiority of fixed or classical control methods.
 
 \subsection{Limitations and threats to validity}
 All outcomes arise from simulator experiments and constructed rational models. The TEP modification, resets and operating-band proxy may not reproduce real operating procedures or physical recovery; the four-tank family distribution and numerical safety envelope are deliberately constructed. Synthetic families are not plant data. The full historical main-study traces are unavailable here; a sampled replay cannot establish record-by-record agreement for every original branch. The independent equation and numerical checks do not validate actual hardware. Coarse trajectory sampling and finite horizons can miss between-sample violations or later divergence. Witnesses establish only the specified observed trajectory predicate, not universal safe controllability.
@@ -376,22 +362,21 @@ All outcomes arise from simulator experiments and constructed rational models. T
 The candidate sets are finite and hand designed, with limited controller diversity in TEP. Each tested disturbance continuation is assumed given; unknown fault status at deployment would entail a different experiment. Known nominal-model information in some control baselines is an advantage. There are few independent test seed groups in TEP and S1. Group bootstrap intervals are unadjusted exploratory intervals, do not capture all simulator/model uncertainty, and must not be interpreted as field-level confidence. The full research sequence is iterative and not preregistered; late-added sensitivity, gradient-free and replay panels should be regarded as robustness studies. Generalization beyond these test distributions remains open.
 
 \section{Conclusion}
-RECOVER-MTS evaluates the discovery of admissible sampled recovery trajectories under a finite simulation budget. Across the studied process and synthetic models, learned rankings offer conditional benefits under familiar disturbances but do not consistently improve witness yield under held-out faults or system families. The results support evaluating recovery directly, using paired trajectories, explicit budgets, strong control and selection baselines, and uncertainty diagnostics that distinguish nominal from observed coverage. Numerical verification strengthens confidence in the reported computational experiments; it neither certifies physical safety nor converts an unresolved search into an infeasibility proof.
+This study presented RECOVER-MTS, a simulation-based framework for evaluating recovery witness discovery under finite policy-query budgets. Across process simulations and controlled synthetic systems, learned policy ranking improved recovery in specific familiar-fault conditions but did not consistently outperform fixed portfolios under distribution shift. Predictive discrimination and calibration did not reliably characterize intervention yield. The findings motivate recovery-oriented evaluation using paired simulation branches, explicit validity and dwell criteria, matched search budgets and competitive model-informed and fixed baselines. Simulator replay and independent numerical checks support computational consistency within the tested models. Extension to physical processes, broader policy classes and uncertain disturbance continuation remains an open research direction.
 
 \section*{Data and code availability}
-The supplementary methods document (Supplement S1--S7) describes the protocols and maps claims to evidence. The accompanying reproducibility package includes the experimental notebooks, CPU scripts, compact archived results, fresh simulator replay records, verification fixtures, figure generation code and a manifest. The 24-anchor raw TEP replay is supplied as a separate archive. Four larger synthetic GPU evidence archives are retained separately with provenance and integrity records. The original simulator is a third-party package, not redistributed as part of this work. The author has approved sharing the publishable research materials, excluding third-party software. The experiment source, figure-generation code, audited compact evidence and manuscript materials are hosted at \url{https://github.com/bnssaanirudh/RECOVER}. Large raw archives are indexed separately by checksum; a permanent archival identifier has not yet been assigned. The full historical main-study trace archive is unavailable; the available evidence is limited to the archived historical tables and the 24-anchor raw replay.
+Supplement S1--S7 describes the protocols and links claims to evidence. The notebooks, CPU scripts, archived results, verification fixtures, figure-generation code and manuscript materials are available at \url{https://github.com/bnssaanirudh/RECOVER}. The 24-anchor raw TEP replay and four larger synthetic GPU archives are held separately and indexed by checksum; no permanent archival identifier has been assigned. Publishable research materials may be shared, excluding third-party simulator software. The full historical main-study trace archive is unavailable; the retained historical tables and 24-anchor replay constitute the available evidence.
 
-\section*{Declarations}
- \textbf{Funding:} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+\section*{Funding} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
-\textbf{Competing interests:} The author declares no competing interests.
+\section*{Declaration of competing interest} The author declares no competing interests.
 
-\textbf{Author contributions:} Badampudi Agasthya Anirudh: Conceptualization, Project administration, Investigation, Validation, Writing -- review and editing.
+\section*{CRediT authorship contribution statement} Badampudi Agasthya Anirudh: Conceptualization, Project administration, Investigation, Validation, Writing -- review and editing.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-ChatGPT was used to assist with analysis code, numerical checks, literature searching, figure-generation code and manuscript drafting. All figures were prepared using AI-assisted Matplotlib code; Figure 1 is a conceptual schematic and Figures 2--8 are derived from archived simulation records. Before submission, the author must review and edit the content as needed, independently verify the claims and citations, approve the final manuscript and accept responsibility for the published article.
+ChatGPT was used to assist with analysis code, numerical checks, literature searching, figure-generation code and manuscript drafting. All figures were prepared using AI-assisted Matplotlib code; Figure 1 is a conceptual schematic and Figures 2--8 are derived from archived simulation records.
 
-\begingroup\small\setlength{\bibsep}{2pt}
+\begingroup\small\setlength{\bibsep}{0pt}
 \begin{thebibliography}{99}
 \bibitem[Venkatasubramanian et~al.(2003)]{venkat2003} V. Venkatasubramanian, R. Rengaswamy, K. Yin, S.N. Kavuri, A review of process fault detection and diagnosis: Part I: Quantitative model-based methods, Computers \& Chemical Engineering 27(3) (2003) 293--311. \url{https://doi.org/10.1016/S0098-1354(02)00160-6}.
 \bibitem[Zhang and Jiang(2008)]{zhang2008} Y. Zhang, J. Jiang, Bibliographical review on reconfigurable fault-tolerant control systems, Annual Reviews in Control 32(2) (2008) 229--252. \url{https://doi.org/10.1016/j.arcontrol.2008.03.008}.
@@ -411,7 +396,7 @@ ChatGPT was used to assist with analysis code, numerical checks, literature sear
 \bibitem[Angelopoulos and Bates(2023)]{angelopoulos2023} A.N. Angelopoulos, S. Bates, Conformal prediction: a gentle introduction, Foundations and Trends in Machine Learning 16(4) (2023) 494--591. \url{https://doi.org/10.1561/2200000101}.
 \bibitem[Tibshirani et~al.(2019)]{tibshirani2019} R.J. Tibshirani, R.F. Barber, E.J. Candes, A. Ramdas, Conformal prediction under covariate shift, Advances in Neural Information Processing Systems 32 (2019). \url{https://papers.neurips.cc/paper_files/paper/2019/hash/8fb21ee7a2207526da55a679f0332de2-Abstract.html}.
 \bibitem[Sargent(2013)]{sargent2013} R.G. Sargent, Verification and validation of simulation models, Journal of Simulation 7 (2013) 12--24. \url{https://doi.org/10.1057/jos.2012.20}.
-\balance
+\bibitem[Wang et~al.(2026)]{wang2026simpat} H. Wang, F.-y. Gong, Y. Zhu, Multifidelity simulation-audit framework for dynamic executability of rod-driven continuum robots, Simulation Modelling Practice and Theory 153 (2026) 103342. \url{https://doi.org/10.1016/j.simpat.2026.103342}.
 \bibitem[Johansson(2000)]{johansson2000} K.H. Johansson, The quadruple-tank process: a multivariable laboratory process with an adjustable zero, IEEE Transactions on Control Systems Technology 8(3) (2000) 456--465. \url{https://doi.org/10.1109/87.845876}.
 \bibitem[Nemhauser et~al.(1978)]{nemhauser1978} G.L. Nemhauser, L.A. Wolsey, M.L. Fisher, An analysis of approximations for maximizing submodular set functions---I, Mathematical Programming 14 (1978) 265--294. \url{https://doi.org/10.1007/BF01588971}.
 \bibitem[Field and Welsh(2007)]{field2007} C.A. Field, A.H. Welsh, Bootstrapping clustered data, Journal of the Royal Statistical Society: Series B 69(3) (2007) 369--390. \url{https://doi.org/10.1111/j.1467-9868.2007.00593.x}.
