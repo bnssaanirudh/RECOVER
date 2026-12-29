@@ -1,9 +1,11 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=25mm]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx,tabularx,array,microtype,xcolor,natbib,hyperref}
+\documentclass[final,3p,number]{elsarticle}
+\usepackage[OT1]{fontenc}
+\biboptions{sort&compress}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tabularx,array,xcolor,hyperref}
+\graphicspath{{./}{figures/}}
+\urlstyle{same}
+\emergencystretch=1em
 \hypersetup{pdftitle={Beyond Fault Detection: Simulation-Based Recovery Assessment of Multivariate Dynamical Systems under Distribution Shift},pdfauthor={Badampudi Agasthya Anirudh},colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
-\usepackage{caption}
-\captionsetup{font=small}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\witness}{\mathsf{W}}
@@ -19,16 +21,26 @@
 \setcounter{topnumber}{4}
 \setcounter{bottomnumber}{3}
 \setcounter{totalnumber}{5}
-\title{Beyond Fault Detection: Simulation-Based Recovery Assessment of Multivariate Dynamical Systems under Distribution Shift}
-\author{Badampudi Agasthya Anirudh\\School of Computer Science and Engineering,\\Vellore Institute of Technology, Vellore, India\\\small Corresponding author: \href{mailto:badampudi.agasthya2023@vitstudent.ac.in}{badampudi.agasthya2023@vitstudent.ac.in}}
-\date{}
+\journal{Simulation Modelling Practice and Theory}
 \begin{document}
-\maketitle
+\begin{frontmatter}
+\title{Beyond Fault Detection: Simulation-Based Recovery Assessment of Multivariate Dynamical Systems under Distribution Shift}
+\author[vit]{Badampudi Agasthya Anirudh\corref{cor1}}
+\ead{badampudi.agasthya2023@vitstudent.ac.in}
+\cortext[cor1]{Corresponding author.}
+\affiliation[vit]{organization={School of Computer Science and Engineering, Vellore Institute of Technology},
+            city={Vellore},
+            postcode={632014},
+            state={Tamil Nadu},
+            country={India}}
 \begin{abstract}
 Identifying abnormal behavior does not establish whether a dynamical system can return to its operating target through an admissible intervention. RECOVER-MTS formulates this distinction as the discovery of sampled recovery witnesses under a finite simulation budget. The framework compares history-based policy ranking with fixed portfolios, randomized search and model-informed control, conditional on fault continuation and the tested policy library. Evaluation spans the modified Tennessee Eastman process, parameterized quadruple-tank dynamics and two synthetic multivariate benchmarks, with held-out faults or system families. In Tennessee Eastman, learned ranking finds 30/66 witnesses at one query under familiar cleared faults, compared with 21/66 for the fixed order; the advantage does not extend to persistent faults. Under quadruple-tank valve shift, two-query cleared-fault yield decreases from 77.78\% for the fixed portfolio to 16.67\% for learned ranking. A three-seed synthetic replication yields a mean temporal-selector deficit of 0.37 percentage points on unseen persistent faults. Predictive coverage likewise deteriorates under shift. Simulator replay and independent numerical checks support computational reproducibility, not physical validation. The results distinguish predictive discrimination from intervention yield and show why strong fixed and classical baselines, matched budgets and explicit witness criteria are necessary when assessing recovery under distribution shift.
 \end{abstract}
 
-\noindent\textbf{Keywords:} multivariate time series; process simulation; recovery assessment; distribution shift; intervention selection; uncertainty quantification
+\begin{keyword}
+Multivariate time series \sep Process simulation \sep Recovery assessment \sep Distribution shift \sep Intervention selection \sep Uncertainty quantification
+\end{keyword}
+\end{frontmatter}
 
 \section{Introduction}
 Fault detection and diagnosis identify abnormal process conditions, whereas fault-tolerant control seeks to maintain or restore performance despite faults \citep{venkat2003,zhang2008}. Between these tasks lies a practical simulation question: given a particular abnormal state, which of the available interventions can restore the specified operating target without violating the modeled constraints? The answer depends on whether the disturbance persists, which interventions are available and how many simulations can be evaluated. Failure to observe recovery within a finite search is therefore not equivalent to infeasibility.
@@ -103,8 +115,8 @@ Learned rankings estimate each policy's witness probability using only pre-ancho
 Figure~\ref{fig:workflow} summarizes the evaluation. Each eligible anchor defines the common initial condition for the candidate policies under a specified fault continuation. Where supported by the simulator, the complete state and controller memory are restored; synthetic branches share the underlying anchor and random innovations. Predictors, fixed orderings and calibration procedures use their designated development groups. Test outcomes are then evaluated at matched maximum budgets, using the recorded validity and dwell predicates to determine whether a witness is found. The full-library comparator, negative controls and unresolved trajectories are retained. Sensitivity and replay analyses assess the robustness of the resulting comparisons; because these analyses were introduced throughout an iterative investigation, they are exploratory rather than preregistered confirmatory tests.
 
 \begin{figure}[!htbp]
-\centering\includegraphics[width=.99\linewidth]{figures/01_assessment_workflow.pdf}
-\caption{Schematic recovery trajectories from a shared anchor and illustrative witness evaluation at budget $B=2$.}
+\centering\includegraphics[width=.99\linewidth]{01_assessment_workflow.pdf}
+\caption{Schematic recovery trajectories from a shared anchor and illustrative witness evaluation at budget $B=2$. Conceptual schematic; produced with AI-assisted Matplotlib code.}
 \label{fig:workflow}
 \end{figure}
 
@@ -168,8 +180,8 @@ Families are split 24 train, 8 development, 8 held-out interpolation, and 8 held
 Figure~\ref{fig:trace} gives an illustrative stored trajectory pair from the held-out valve-shift families under persistence. The first eligible anchor in ascending identifier order with a valid LQI-light witness and a valid but unresolved PI-mid trajectory was selected to demonstrate the label, not to estimate prevalence or represent the average response (anchor 754, family 41). Both trajectories satisfy the sampled 480 s validity check; only LQI-light satisfies the shaded 210--240 s dwell below the 0.7 cm target. Solid and dashed pump-command curves denote pumps 1 and 2.
 
 \begin{figure}[!htbp]
-\centering\includegraphics[width=.98\linewidth]{figures/02_witness_trajectory.pdf}
-\caption{Illustrative shifted persistent-fault anchor: tracking error and pump commands for LQI-light and PI-mid.}
+\centering\includegraphics[width=.98\linewidth]{02_witness_trajectory.pdf}
+\caption{Illustrative shifted persistent-fault anchor: tracking error and pump commands for LQI-light and PI-mid. Plotted from archived simulation data using AI-assisted Matplotlib code.}
 \label{fig:trace}
 \end{figure}
 
@@ -215,8 +227,8 @@ Unseen & Persistent & 26 & 8 & 8 & 9\\\bottomrule
 Figure~\ref{fig:tep} contrasts learned (solid) and fixed (dashed) orderings; terminal labels give the full-pool witness counts. Specifically, on the seen cleared-fault anchors, the first learned query improves on the development-fixed first query by 9/66 (13.64 percentage points; reported seed-resampling interval 11.76 to 16.92 points). This gain is budget-specific: at two queries the learned order remains at 30/66 while the fixed order finds 32/66; both orders coincide at three queries. Neither selector improves on the other under seen persistent faults at budget one. On unseen clearing, a single immediate controller reset finds 8/26, exceeding the learned first query (4/26) and fixed first query (2/26). This single-policy result underscores the danger of choosing a weak fixed comparator after seeing the test grid. The full pool can recover 19/26. At budget two or three, learned yields 7/26 and 13/26 versus 4/26 and 11/26 for fixed. At full budget both converge by construction. Under unseen persistence both start at 8/26, leaving only one additional anchor recoverable by any of the five policies. These conditional ceilings are not global infeasibility rates.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=.94\linewidth]{figures/03_tep_budget.pdf}
-\caption{TEP witness yield across query budgets, fault splits and disturbance continuations.}
+\centering\includegraphics[width=.94\linewidth]{03_tep_budget.pdf}
+\caption{TEP witness yield across query budgets, fault splits and disturbance continuations. Plotted from archived simulation data using AI-assisted Matplotlib code.}
 \label{fig:tep}
 \end{figure}
 
@@ -225,8 +237,8 @@ Binary history-based mining is easier on familiar faults: the archived primary l
 The observed coverage diagnostics are displayed separately by episode and seed group in Fig.~\ref{fig:tepcoverage}; the dashed 90\% target applies to the seed-group calibration procedure, not to the episode-level diagnostic.
 
 \begin{figure}[!htbp]
-\centering\includegraphics[width=.98\linewidth]{figures/04_tep_uncertainty.pdf}
-\caption{TEP prediction-set coverage by episode and seed group; dashed line marks the nominal group-level target.}
+\centering\includegraphics[width=.98\linewidth]{04_tep_uncertainty.pdf}
+\caption{TEP prediction-set coverage by episode and seed group; dashed line marks the nominal group-level target. Plotted from archived simulation data using AI-assisted Matplotlib code.}
 \label{fig:tepcoverage}
 \end{figure}
 
@@ -251,8 +263,8 @@ Nominal MPC (one) & 100.00 & 85.42 & 85.42 & 76.39\\\bottomrule
 \end{table}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=.96\linewidth]{figures/05_tank_selector.pdf}
-\caption{Four-tank witness yield at budget two and paired learned-minus-fixed effects (95\% family-bootstrap intervals).}
+\centering\includegraphics[width=.96\linewidth]{05_tank_selector.pdf}
+\caption{Four-tank witness yield at budget two and paired learned-minus-fixed effects (95\% family-bootstrap intervals). Plotted from archived simulation data using AI-assisted Matplotlib code.}
 \label{fig:tank}
 \end{figure}
 
@@ -278,8 +290,8 @@ Uniform & 8 & 44.44 & 20.14 & 99.54 & 94.21\\\bottomrule
 \end{table}
 
 \begin{figure}[!htbp]
-\centering\includegraphics[width=.96\linewidth]{figures/06_continuous_search.pdf}
-\caption{Continuous PI-gain search under valve shift; bands indicate the range across three search seeds.}
+\centering\includegraphics[width=.96\linewidth]{06_continuous_search.pdf}
+\caption{Continuous PI-gain search under valve shift; bands indicate the range across three search seeds. Plotted from archived simulation data using AI-assisted Matplotlib code.}
 \label{fig:continuous}
 \end{figure}
 
@@ -306,8 +318,8 @@ Transformer & .9434 & .9572 & .8479 & .6725\\\bottomrule
 S2a introduces more diverse interventions and a robust TCN with an invalidity head. Its primary held-out persistent-fault contrast is nevertheless negative: $17.001\%$ versus $18.418\%$ for the full-library fixed comparator, a deficit of 1.417 points (12 families, 27,375 episodes; interval $[-2.406,-0.624]$). The random comparator gives 18.612\%, and the library oracle 21.764\%. In S2b we change the generator seed, use 20 unseen families and three training seeds. The fixed full-library yield is 18.599\%; robust temporal yields are 18.212\%, 18.069\%, and 18.393\%. Their mean is 18.225\%, with a paired seed-averaged deficit of 0.374 points (family-bootstrap interval $[-0.968,0.022]$). The fixed core-eight variant (19.642\%), random (18.907\%) and oracle (21.650\%) contextualize the difficulty of selecting under shift. Although the replicated deficit approaches zero, it does not establish improvement or equivalence. Diversity of the library and learned prioritization are separate design choices; a larger library need not provide greater yield at a fixed budget.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=.96\linewidth]{figures/07_synthetic_transfer.pdf}
-\caption{Synthetic persistent-fault discrimination (S1) and unseen-family ranking effects at budget two (S2).}
+\centering\includegraphics[width=.96\linewidth]{07_synthetic_transfer.pdf}
+\caption{Synthetic persistent-fault discrimination (S1) and unseen-family ranking effects at budget two (S2). Plotted from archived simulation data using AI-assisted Matplotlib code.}
 \label{fig:syn}
 \end{figure}
 
@@ -317,8 +329,8 @@ The four-tank clean, corrupted and clean-repeat trajectories (Fig.~\ref{fig:robu
 The 36 combinations of target threshold, dwell and recovery horizon are applied to the same nominal trajectories, retaining the full 480 s validity follow-up. Figure~\ref{fig:robust}(b) shows the 30 s dwell slice; the outlined cell denotes the primary setting. Only evaluated observation conditions are displayed, without interpolation. The corresponding shifted persistent LQI rates span 9.72--100\%. The range is sensitivity, not a confidence interval; changing the target changes the quantity being assessed. Selecting a favorable threshold after observing yield would be circular. We therefore retain the main 0.7 cm, 30 s dwell and 240 s endpoint and show the sensitivity grid separately.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=.96\linewidth]{figures/08_observation_and_target_robustness.pdf}
-\caption{Four-tank LQI-light robustness to measurement corruption and recovery-target sensitivity under shifted persistent faults.}
+\centering\includegraphics[width=.96\linewidth]{08_observation_and_target_robustness.pdf}
+\caption{Four-tank LQI-light robustness to measurement corruption and recovery-target sensitivity under shifted persistent faults. Plotted from archived simulation data using AI-assisted Matplotlib code.}
 \label{fig:robust}
 \end{figure}
 
@@ -353,7 +365,7 @@ RECOVER-MTS evaluates the discovery of admissible sampled recovery trajectories 
 The supplementary methods document (Supplement S1--S7) describes the protocols and maps claims to evidence. The accompanying reproducibility package includes the experimental notebooks, CPU scripts, compact archived results, fresh simulator replay records, verification fixtures, figure generation code and a manifest. The 24-anchor raw TEP replay is supplied as a separate archive. Four larger synthetic GPU evidence archives are retained separately with provenance and integrity records. The original simulator is a third-party package, not redistributed as part of this work. The author has approved sharing the publishable research materials, excluding third-party software. The experiment source, figure-generation code, audited compact evidence and manuscript materials are hosted at \url{https://github.com/bnssaanirudh/RECOVER}. Large raw archives are indexed separately by checksum; a permanent archival identifier has not yet been assigned. The full historical main-study trace archive is unavailable; the available evidence is limited to the archived historical tables and the 24-anchor raw replay.
 
 \section*{Declarations}
-\textbf{Funding:} This research received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+ \textbf{Funding:} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \textbf{Competing interests:} The author declares no competing interests.
 
@@ -364,37 +376,37 @@ ChatGPT was used to assist with analysis code, numerical checks, literature sear
 
 \begingroup\small\setlength{\bibsep}{2pt}
 \begin{thebibliography}{99}
-\bibitem[Adeli and Mazinan(2020)]{adeli2020} M. Adeli, A.H. Mazinan, High efficiency fault-detection and fault-tolerant control approach in Tennessee Eastman process via fuzzy-based neural network representation, Complex \& Intelligent Systems 6 (2020) 199--212. \url{https://doi.org/10.1007/s40747-019-0094-3}.
-\bibitem[Alanwar et~al.(2021)]{alanwar2021} A. Alanwar, A. Koch, F. Allg\"ower, K.H. Johansson, Data-driven reachability analysis using matrix zonotopes, Proceedings of the 3rd Conference on Learning for Dynamics and Control, PMLR 144 (2021) 163--175. \url{https://proceedings.mlr.press/v144/alanwar21a.html}.
-\bibitem[Amaran et~al.(2016)]{amaran2016} S. Amaran, N.V. Sahinidis, B. Sharda, S.J. Bury, Simulation optimization: a review of algorithms and applications, Annals of Operations Research 240 (2016) 351--380. \url{https://doi.org/10.1007/s10479-015-2019-x}.
-\bibitem[Angelopoulos and Bates(2023)]{angelopoulos2023} A.N. Angelopoulos, S. Bates, Conformal prediction: a gentle introduction, Foundations and Trends in Machine Learning 16(4) (2023) 494--591. \url{https://doi.org/10.1561/2200000101}.
-\bibitem[Bai et~al.(2018)]{bai2018} S. Bai, J.Z. Kolter, V. Koltun, An empirical evaluation of generic convolutional and recurrent networks for sequence modeling, arXiv:1803.01271 (2018), preprint. \url{https://arxiv.org/abs/1803.01271}.
-\bibitem[Boyd and Vandenberghe(2004)]{boyd2004} S. Boyd, L. Vandenberghe, Convex Optimization, Cambridge University Press, 2004. \url{https://web.stanford.edu/~boyd/cvxbook/}.
-\bibitem[Breiman(2001)]{breiman2001} L. Breiman, Random forests, Machine Learning 45 (2001) 5--32. \url{https://doi.org/10.1023/A:1010933404324}.
-\bibitem[Brier(1950)]{brier1950} G.W. Brier, Verification of forecasts expressed in terms of probability, Monthly Weather Review 78(1) (1950) 1--3. \url{https://journals.ametsoc.org/view/journals/mwre/78/1/1520-0493_1950_078_0001_vofeit_2_0_co_2.xml}.
-\bibitem[Cho et~al.(2014)]{cho2014} K. Cho, B. van Merri\"enboer, C. Gulcehre, D. Bahdanau, F. Bougares, H. Schwenk, Y. Bengio, Learning phrase representations using RNN encoder--decoder for statistical machine translation, Proceedings of EMNLP (2014) 1724--1734. \url{https://aclanthology.org/D14-1179/}.
+\bibitem[Venkatasubramanian et~al.(2003)]{venkat2003} V. Venkatasubramanian, R. Rengaswamy, K. Yin, S.N. Kavuri, A review of process fault detection and diagnosis: Part I: Quantitative model-based methods, Computers \& Chemical Engineering 27(3) (2003) 293--311. \url{https://doi.org/10.1016/S0098-1354(02)00160-6}.
+\bibitem[Zhang and Jiang(2008)]{zhang2008} Y. Zhang, J. Jiang, Bibliographical review on reconfigurable fault-tolerant control systems, Annual Reviews in Control 32(2) (2008) 229--252. \url{https://doi.org/10.1016/j.arcontrol.2008.03.008}.
+\bibitem[Zhou et~al.(2024)]{zhou2024} K. Zhou, R. Wang, Y. Tong, X. Wei, K. Song, X. Chen, Domain generalization of chemical process fault diagnosis by maximizing domain feature distribution alignment, Process Safety and Environmental Protection 185 (2024) 817--830. \url{https://doi.org/10.1016/j.psep.2024.03.068}.
+\bibitem[Ovadia et~al.(2019)]{ovadia2019} Y. Ovadia, E. Fertig, J. Ren, Z. Nado, D. Sculley, S. Nowozin, J. Dillon, B. Lakshminarayanan, J. Snoek, Can you trust your model's uncertainty? Evaluating predictive uncertainty under dataset shift, Advances in Neural Information Processing Systems 32 (2019). \url{https://proceedings.neurips.cc/paper_files/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html}.
 \bibitem[Downs and Vogel(1993)]{downs1993} J.J. Downs, E.F. Vogel, A plant-wide industrial process control problem, Computers \& Chemical Engineering 17(3) (1993) 245--255. \url{https://doi.org/10.1016/0098-1354(93)80018-I}.
-\bibitem[Fawcett(2006)]{fawcett2006} T. Fawcett, An introduction to ROC analysis, Pattern Recognition Letters 27(8) (2006) 861--874. \url{https://doi.org/10.1016/j.patrec.2005.10.010}.
-\bibitem[Field and Welsh(2007)]{field2007} C.A. Field, A.H. Welsh, Bootstrapping clustered data, Journal of the Royal Statistical Society: Series B 69(3) (2007) 369--390. \url{https://doi.org/10.1111/j.1467-9868.2007.00593.x}.
-\bibitem[Guo et~al.(2017)]{guo2017} C. Guo, G. Pleiss, Y. Sun, K.Q. Weinberger, On calibration of modern neural networks, Proceedings of the 34th International Conference on Machine Learning, PMLR 70 (2017) 1321--1330. \url{https://proceedings.mlr.press/v70/guo17a.html}.
-\bibitem[Hashemi et~al.(2025)]{hashemi2025} N. Hashemi, L. Lindemann, J.V. Deshmukh, PCA-DDReach: Efficient statistical reachability analysis of stochastic dynamical systems via principal component analysis, Proceedings of the International Conference on Neuro-symbolic Systems, PMLR 288 (2025) 693--707. \url{https://proceedings.mlr.press/v288/hashemi25a.html}.
-\bibitem[Johansson(2000)]{johansson2000} K.H. Johansson, The quadruple-tank process: a multivariable laboratory process with an adjustable zero, IEEE Transactions on Control Systems Technology 8(3) (2000) 456--465. \url{https://doi.org/10.1109/87.845876}.
+\bibitem[Ricker(1996)]{ricker1996} N.L. Ricker, Decentralized control of the Tennessee Eastman Challenge Process, Journal of Process Control 6(4) (1996) 205--221. \url{https://doi.org/10.1016/0959-1524(96)00031-5}.
+\bibitem[Adeli and Mazinan(2020)]{adeli2020} M. Adeli, A.H. Mazinan, High efficiency fault-detection and fault-tolerant control approach in Tennessee Eastman process via fuzzy-based neural network representation, Complex \& Intelligent Systems 6 (2020) 199--212. \url{https://doi.org/10.1007/s40747-019-0094-3}.
+\bibitem[Xiao et~al.(2023)]{xiao2023} Z. Xiao, A. Kordon, S. Sen, Fault detection and diagnosis in Tennessee Eastman process with deep autoencoder, Annual Conference of the Prognostics and Health Management Society 15(1) (2023). \url{https://doi.org/10.36001/phmconf.2023.v15i1.3578}.
+\bibitem[Amaran et~al.(2016)]{amaran2016} S. Amaran, N.V. Sahinidis, B. Sharda, S.J. Bury, Simulation optimization: a review of algorithms and applications, Annals of Operations Research 240 (2016) 351--380. \url{https://doi.org/10.1007/s10479-015-2019-x}.
 \bibitem[Liu et~al.(2024)]{liu2024} H. Liu, Z. Xing, H. Xiao, E.P. Chew, Marginal improvement procedures for top-$m$ selection, Automatica 170 (2024) 111875. \url{https://doi.org/10.1016/j.automatica.2024.111875}.
 \bibitem[Mohammadi Ruzbahani(2026a)]{tegva2026} A. Mohammadi Ruzbahani, TE-GvA: A counterfactual gather-or-act decision dataset for fault-driven incident response on the Tennessee Eastman process, Zenodo, v1 (2026a). \url{https://doi.org/10.5281/zenodo.23830595}.
 \bibitem[Mohammadi Ruzbahani(2026b)]{ruzbahani2026} A. Mohammadi Ruzbahani, Gather or act? Belief-level counterfactual labels for deadline-aware incident response in cyber-physical systems, arXiv:2611.03974 (2026b), preprint. \url{https://doi.org/10.48550/arXiv.2611.03974}.
-\bibitem[Nemhauser et~al.(1978)]{nemhauser1978} G.L. Nemhauser, L.A. Wolsey, M.L. Fisher, An analysis of approximations for maximizing submodular set functions---I, Mathematical Programming 14 (1978) 265--294. \url{https://doi.org/10.1007/BF01588971}.
-\bibitem[Ovadia et~al.(2019)]{ovadia2019} Y. Ovadia, E. Fertig, J. Ren, Z. Nado, D. Sculley, S. Nowozin, J. Dillon, B. Lakshminarayanan, J. Snoek, Can you trust your model's uncertainty? Evaluating predictive uncertainty under dataset shift, Advances in Neural Information Processing Systems 32 (2019). \url{https://proceedings.neurips.cc/paper_files/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html}.
-\bibitem[Rawlings et~al.(2017)]{rawlings2017} J.B. Rawlings, D.Q. Mayne, M.M. Diehl, Model Predictive Control: Theory, Computation, and Design, 2nd ed., Nob Hill Publishing, 2017. ISBN 978-0-9759377-3-0.
-\bibitem[Ricker(1996)]{ricker1996} N.L. Ricker, Decentralized control of the Tennessee Eastman Challenge Process, Journal of Process Control 6(4) (1996) 205--221. \url{https://doi.org/10.1016/0959-1524(96)00031-5}.
-\bibitem[Sargent(2013)]{sargent2013} R.G. Sargent, Verification and validation of simulation models, Journal of Simulation 7 (2013) 12--24. \url{https://doi.org/10.1057/jos.2012.20}.
+\bibitem[Alanwar et~al.(2021)]{alanwar2021} A. Alanwar, A. Koch, F. Allg\"ower, K.H. Johansson, Data-driven reachability analysis using matrix zonotopes, Proceedings of the 3rd Conference on Learning for Dynamics and Control, PMLR 144 (2021) 163--175. \url{https://proceedings.mlr.press/v144/alanwar21a.html}.
 \bibitem[Tebjou et~al.(2023)]{tebjou2023} A. Tebjou, G. Frehse, F. Chamroukhi, Data-driven reachability using Christoffel functions and conformal prediction, Proceedings of the Twelfth Symposium on Conformal and Probabilistic Prediction with Applications, PMLR 204 (2023) 194--213. \url{https://proceedings.mlr.press/v204/tebjou23a.html}.
-\bibitem[TEP Studio(2026)]{tepstudio} TEP Studio, Version 0.1.1, Python package (2026). \url{https://pypi.org/project/tep-studio/0.1.1/}.
+\bibitem[Hashemi et~al.(2025)]{hashemi2025} N. Hashemi, L. Lindemann, J.V. Deshmukh, PCA-DDReach: Efficient statistical reachability analysis of stochastic dynamical systems via principal component analysis, Proceedings of the International Conference on Neuro-symbolic Systems, PMLR 288 (2025) 693--707. \url{https://proceedings.mlr.press/v288/hashemi25a.html}.
+\bibitem[Angelopoulos and Bates(2023)]{angelopoulos2023} A.N. Angelopoulos, S. Bates, Conformal prediction: a gentle introduction, Foundations and Trends in Machine Learning 16(4) (2023) 494--591. \url{https://doi.org/10.1561/2200000101}.
 \bibitem[Tibshirani et~al.(2019)]{tibshirani2019} R.J. Tibshirani, R.F. Barber, E.J. Candes, A. Ramdas, Conformal prediction under covariate shift, Advances in Neural Information Processing Systems 32 (2019). \url{https://papers.neurips.cc/paper_files/paper/2019/hash/8fb21ee7a2207526da55a679f0332de2-Abstract.html}.
+\bibitem[Sargent(2013)]{sargent2013} R.G. Sargent, Verification and validation of simulation models, Journal of Simulation 7 (2013) 12--24. \url{https://doi.org/10.1057/jos.2012.20}.
+\bibitem[Johansson(2000)]{johansson2000} K.H. Johansson, The quadruple-tank process: a multivariable laboratory process with an adjustable zero, IEEE Transactions on Control Systems Technology 8(3) (2000) 456--465. \url{https://doi.org/10.1109/87.845876}.
+\bibitem[Nemhauser et~al.(1978)]{nemhauser1978} G.L. Nemhauser, L.A. Wolsey, M.L. Fisher, An analysis of approximations for maximizing submodular set functions---I, Mathematical Programming 14 (1978) 265--294. \url{https://doi.org/10.1007/BF01588971}.
+\bibitem[Field and Welsh(2007)]{field2007} C.A. Field, A.H. Welsh, Bootstrapping clustered data, Journal of the Royal Statistical Society: Series B 69(3) (2007) 369--390. \url{https://doi.org/10.1111/j.1467-9868.2007.00593.x}.
+\bibitem[Fawcett(2006)]{fawcett2006} T. Fawcett, An introduction to ROC analysis, Pattern Recognition Letters 27(8) (2006) 861--874. \url{https://doi.org/10.1016/j.patrec.2005.10.010}.
+\bibitem[Brier(1950)]{brier1950} G.W. Brier, Verification of forecasts expressed in terms of probability, Monthly Weather Review 78(1) (1950) 1--3. \url{https://journals.ametsoc.org/view/journals/mwre/78/1/1520-0493_1950_078_0001_vofeit_2_0_co_2.xml}.
+\bibitem[Guo et~al.(2017)]{guo2017} C. Guo, G. Pleiss, Y. Sun, K.Q. Weinberger, On calibration of modern neural networks, Proceedings of the 34th International Conference on Machine Learning, PMLR 70 (2017) 1321--1330. \url{https://proceedings.mlr.press/v70/guo17a.html}.
+\bibitem[TEP Studio(2026)]{tepstudio} TEP Studio, Version 0.1.1, Python package (2026). \url{https://pypi.org/project/tep-studio/0.1.1/}.
+\bibitem[Breiman(2001)]{breiman2001} L. Breiman, Random forests, Machine Learning 45 (2001) 5--32. \url{https://doi.org/10.1023/A:1010933404324}.
+\bibitem[Rawlings et~al.(2017)]{rawlings2017} J.B. Rawlings, D.Q. Mayne, M.M. Diehl, Model Predictive Control: Theory, Computation, and Design, 2nd ed., Nob Hill Publishing, 2017. ISBN 978-0-9759377-3-0.
+\bibitem[Cho et~al.(2014)]{cho2014} K. Cho, B. van Merri\"enboer, C. Gulcehre, D. Bahdanau, F. Bougares, H. Schwenk, Y. Bengio, Learning phrase representations using RNN encoder--decoder for statistical machine translation, Proceedings of EMNLP (2014) 1724--1734. \url{https://aclanthology.org/D14-1179/}.
+\bibitem[Bai et~al.(2018)]{bai2018} S. Bai, J.Z. Kolter, V. Koltun, An empirical evaluation of generic convolutional and recurrent networks for sequence modeling, arXiv:1803.01271 (2018), preprint. \url{https://arxiv.org/abs/1803.01271}.
 \bibitem[Vaswani et~al.(2017)]{vaswani2017} A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A.N. Gomez, \L. Kaiser, I. Polosukhin, Attention is all you need, Advances in Neural Information Processing Systems 30 (2017). \url{https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html}.
-\bibitem[Venkatasubramanian et~al.(2003)]{venkat2003} V. Venkatasubramanian, R. Rengaswamy, K. Yin, S.N. Kavuri, A review of process fault detection and diagnosis: Part I: Quantitative model-based methods, Computers \& Chemical Engineering 27(3) (2003) 293--311. \url{https://doi.org/10.1016/S0098-1354(02)00160-6}.
-\bibitem[Xiao et~al.(2023)]{xiao2023} Z. Xiao, A. Kordon, S. Sen, Fault detection and diagnosis in Tennessee Eastman process with deep autoencoder, Annual Conference of the Prognostics and Health Management Society 15(1) (2023). \url{https://doi.org/10.36001/phmconf.2023.v15i1.3578}.
-\bibitem[Zhang and Jiang(2008)]{zhang2008} Y. Zhang, J. Jiang, Bibliographical review on reconfigurable fault-tolerant control systems, Annual Reviews in Control 32(2) (2008) 229--252. \url{https://doi.org/10.1016/j.arcontrol.2008.03.008}.
-\bibitem[Zhou et~al.(2024)]{zhou2024} K. Zhou, R. Wang, Y. Tong, X. Wei, K. Song, X. Chen, Domain generalization of chemical process fault diagnosis by maximizing domain feature distribution alignment, Process Safety and Environmental Protection 185 (2024) 817--830. \url{https://doi.org/10.1016/j.psep.2024.03.068}.
+\bibitem[Boyd and Vandenberghe(2004)]{boyd2004} S. Boyd, L. Vandenberghe, Convex Optimization, Cambridge University Press, 2004. \url{https://web.stanford.edu/~boyd/cvxbook/}.
 \end{thebibliography}
 \endgroup
 \end{document}
