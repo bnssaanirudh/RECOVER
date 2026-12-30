@@ -51,3 +51,13 @@ The schematic now uses a conventional serif line plot and a compact illustrative
 
 ## Final submission formatting
 The final manuscript uses the official Elsevier elsarticle 3p single-column Times-style submission layout, 17 pages, 32 references, eight figures. The previously audited numerical tables and equations were preserved; no new experimental claims were introduced.
+
+## Journal reassessment and reviewer-format revision (30 December 2026)
+- Retained SIMPAT because the primary contribution is a comparative simulation assessment protocol, not novel controller synthesis. Springer International Journal of Dynamics and Control is a fallback, not the current target.
+- Converted to official Elsevier A4 12-point preprint mode in the same layout family as GridNexus. Revised abstract, positioning and discussion for simulation methodology; kept the title, all numerical tables, methodology, verification and figures unchanged.
+- Added and checked two directly relevant references: Sun et al., SIMPAT 147 (2026), 103249, DOI 10.1016/j.simpat.2025.103249 (simulation and learned diagnosis); Srivastava and Prasad, IJDC 10 (2022), 435–446, DOI 10.1007/s40435-021-00814-3 (quadruple-tank PI/MPC comparison). Both references were checked against publisher abstracts; all 34 bibliography keys match cited keys.
+- Final compilation and all-page contact-sheet review completed; no unresolved references or overfull boxes. No new evidence or physical validation claimed.
+- Public repository is unchanged by this editorial update, and the permanent archive remains pending.
+
+## Current submission update — 30 December 2026
+The public GitHub repository is the sole planned dissemination route. Any earlier recommendation for an independent DOI deposit is superseded. The main source archive is flat as required by Elsevier. The large retained archives must still be uploaded to GitHub and checked for public accessibility; do not claim they are already present. The numerical findings and limitations remain unchanged.
